@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>La Boîte à Merveilles — Projet Pédagogique Complet</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════
+   RESET & CSS VARIABLES
+═══════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* Palette zellij marocain */
+  --ink:        #1c1008;
+  --sand:       #f5edd8;
+  --parchment:  #fdf6e8;
+  --warm:       #f0e4c4;
+  --gold:       #c8871a;
+  --gold-light: #e8b84b;
+  --gold-pale:  #faf0d0;
+  --teal:       #1a5f6e;
+  --teal-light: #2a8fa4;
+  --teal-pale:  #e4f4f7;
+  --red:        #b83232;
+  --red-pale:   #fdeaea;
+  --green:      #2d6b3a;
+  --green-pale: #e8f5ea;
+  --violet:     #5e2d8a;
+  --violet-pale:#f0e8fa;
+  --coral:      #c45c2a;
+  --coral-pale: #fdf0e8;
+  --muted:      #7a6b50;
+  --border:     #e0d0a8;
+  --r: 14px;
+  --rs: 8px;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--parchment);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ═══════════════════════════════════════════════
+   GEOMETRIC BACKGROUND PATTERN
+═══════════════════════════════════════════════ */
+body::before{
+  content:'';
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(200,135,26,.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(26,95,110,.06) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8871a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ═══════════════════════════════════════════════
+   TOPBAR / NAVIGATION
+═══════════════════════════════════════════════ */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  background:var(--ink);
+  padding:0 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;
+  box-shadow:0 4px 20px rgba(0,0,0,.3);
+}
+.logo{
+  display:flex;align-items:center;gap:.75rem;
+}
+.logo-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  box-shadow:0 2px 8px rgba(200,135,26,.4);
+}
+.logo-text{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:#fff;line-height:1.2;
+}
+.logo-text span{color:var(--gold-light);font-style:italic;}
+.logo-sub{font-size:.65rem;color:rgba(255,255,255,.5);font-weight:300;letter-spacing:1.5px;text-transform:uppercase}
+
+.nav-tabs{
+  display:flex;gap:2px;overflow-x:auto;
+  scrollbar-width:none;
+  max-width:70vw;
+}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{
+  background:none;border:none;
+  color:rgba(255,255,255,.55);
+  padding:6px 12px;
+  font-size:11px;font-weight:500;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;
+  border-radius:4px;
+  transition:.2s;
+  white-space:nowrap;
+  letter-spacing:.3px;
+}
+.nav-tab:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85)}
+.nav-tab.active{background:var(--gold);color:var(--ink);font-weight:700}
+
+/* ═══════════════════════════════════════════════
+   HERO BANNER
+═══════════════════════════════════════════════ */
+.hero{
+  position:relative;z-index:1;
+  background:linear-gradient(160deg, #1c1008 0%, #2e1a08 40%, #1a3a40 100%);
+  padding:4rem 2rem 3rem;
+  text-align:center;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:80px;
+  background:linear-gradient(to bottom, transparent, var(--parchment));
+}
+.hero-ornament{
+  position:absolute;
+  font-size:12rem;opacity:.04;
+  color:#fff;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  animation:slowRotate 30s linear infinite;
+}
+@keyframes slowRotate{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(200,135,26,.2);
+  border:1px solid rgba(200,135,26,.4);
+  color:var(--gold-light);
+  padding:4px 16px;border-radius:20px;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:600;margin-bottom:1rem;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:700;
+  color:#fff;
+  line-height:1.15;
+  margin-bottom:.5rem;
+}
+.hero h1 em{color:var(--gold-light);font-style:italic;}
+.hero h2{
+  font-family:'Amiri',serif;
+  font-size:1.1rem;color:rgba(255,255,255,.6);
+  font-weight:400;margin-bottom:1.5rem;
+  letter-spacing:.5px;
+}
+.hero-meta{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;
+  margin-bottom:1.5rem;
+}
+.hero-stat{text-align:center;}
+.hero-stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;
+  color:var(--gold-light);line-height:1;
+}
+.hero-stat-l{
+  font-size:10px;color:rgba(255,255,255,.5);
+  text-transform:uppercase;letter-spacing:1px;
+  margin-top:2px;
+}
+
+/* ═══════════════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════════════ */
+.main{
+  position:relative;z-index:1;
+  max-width:1100px;margin:0 auto;
+  padding:2rem 1.5rem 4rem;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════════════ */
+.section{display:none}
+.section.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════════════════════
+   SEQUENCE CARDS — ACCUEIL
+═══════════════════════════════════════════════ */
+.sequences-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.25rem;
+  margin-top:1.5rem;
+}
+.seq-card{
+  background:#fff;
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  cursor:pointer;
+  transition:.25s;
+  position:relative;
+}
+.seq-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(0,0,0,.12);
+  border-color:var(--gold);
+}
+.seq-card-header{
+  padding:1rem 1.25rem .75rem;
+  display:flex;align-items:flex-start;gap:.75rem;
+  position:relative;
+}
+.seq-card-header::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+}
+.seq-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+}
+.seq-meta{flex:1}
+.seq-num{
+  font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.5px;
+  opacity:.6;margin-bottom:2px;
+}
+.seq-title{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;line-height:1.3;
+}
+.seq-card-body{
+  padding:0 1.25rem 1rem;
+  font-size:12.5px;color:var(--muted);line-height:1.6;
+}
+.seq-card-footer{
+  padding:.75rem 1.25rem;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.seq-hours{
+  font-size:11px;font-weight:600;
+  display:flex;align-items:center;gap:4px;
+}
+.seq-type-badges{
+  display:flex;gap:4px;flex-wrap:wrap;
+}
+.badge{
+  font-size:10px;font-weight:600;
+  padding:2px 8px;border-radius:10px;
+  letter-spacing:.3px;
+}
+
+/* Color themes for cards */
+.theme-gold .seq-card-header::before{background:var(--gold)}
+.theme-gold .seq-icon{background:var(--gold-pale);color:var(--gold)}
+.theme-gold .seq-num{color:var(--gold)}
+.theme-gold .seq-hours{color:var(--gold)}
+.theme-gold .badge-primary{background:var(--gold-pale);color:#7a4f10}
+
+.theme-teal .seq-card-header::before{background:var(--teal)}
+.theme-teal .seq-icon{background:var(--teal-pale);color:var(--teal)}
+.theme-teal .seq-num{color:var(--teal)}
+.theme-teal .seq-hours{color:var(--teal)}
+.theme-teal .badge-primary{background:var(--teal-pale);color:#0e4a57}
+
+.theme-red .seq-card-header::before{background:var(--red)}
+.theme-red .seq-icon{background:var(--red-pale);color:var(--red)}
+.theme-red .seq-num{color:var(--red)}
+.theme-red .seq-hours{color:var(--red)}
+.theme-red .badge-primary{background:var(--red-pale);color:#7a1515}
+
+.theme-green .seq-card-header::before{background:var(--green)}
+.theme-green .seq-icon{background:var(--green-pale);color:var(--green)}
+.theme-green .seq-num{color:var(--green)}
+.theme-green .seq-hours{color:var(--green)}
+.theme-green .badge-primary{background:var(--green-pale);color:#1a4522}
+
+.theme-violet .seq-card-header::before{background:var(--violet)}
+.theme-violet .seq-icon{background:var(--violet-pale);color:var(--violet)}
+.theme-violet .seq-num{color:var(--violet)}
+.theme-violet .seq-hours{color:var(--violet)}
+.theme-violet .badge-primary{background:var(--violet-pale);color:#3e1a64}
+
+.theme-coral .seq-card-header::before{background:var(--coral)}
+.theme-coral .seq-icon{background:var(--coral-pale);color:var(--coral)}
+.theme-coral .seq-num{color:var(--coral)}
+.theme-coral .seq-hours{color:var(--coral)}
+.theme-coral .badge-primary{background:var(--coral-pale);color:#7a2e10}
+
+/* ═══════════════════════════════════════════════
+   SEQUENCE DETAIL PAGE
+═══════════════════════════════════════════════ */
+.seq-detail-header{
+  background:linear-gradient(135deg, var(--ink) 0%, #2a1a08 100%);
+  border-radius:var(--r);
+  padding:2rem;
+  margin-bottom:1.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.seq-detail-header::before{
+  content:attr(data-icon);
+  position:absolute;right:2rem;top:50%;
+  transform:translateY(-50%);
+  font-size:6rem;opacity:.08;
+  line-height:1;
+}
+.seq-detail-seq{
+  font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold-light);
+  margin-bottom:.5rem;opacity:.8;
+}
+.seq-detail-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.4rem,3vw,2rem);
+  color:#fff;font-weight:700;
+  margin-bottom:.75rem;line-height:1.2;
+}
+.seq-detail-meta{
+  display:flex;flex-wrap:wrap;gap:.5rem;
+}
+.meta-chip{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.8);
+  font-size:11px;padding:3px 12px;border-radius:20px;
+  display:flex;align-items:center;gap:5px;
+}
+
+.back-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:none;border:1.5px solid var(--border);
+  color:var(--muted);padding:6px 16px;border-radius:20px;
+  font-size:12.5px;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:.2s;margin-bottom:1.5rem;
+}
+.back-btn:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ═══════════════════════════════════════════════
+   BLOCKS / CONTENT CARDS
+═══════════════════════════════════════════════ */
+.content-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.25rem;
+}
+@media(max-width:700px){.content-grid{grid-template-columns:1fr}}
+
+.block{
+  background:#fff;
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+}
+.block.full{grid-column:1/-1}
+.block-header{
+  padding:.9rem 1.25rem;
+  display:flex;align-items:center;gap:.6rem;
+  border-bottom:1px solid var(--border);
+}
+.block-icon{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.block-title{
+  font-weight:700;font-size:.9rem;
+  font-family:'Playfair Display',serif;
+}
+.block-body{padding:1.25rem}
+
+/* Block color themes */
+.b-gold .block-header{background:var(--gold-pale)}
+.b-gold .block-icon{background:var(--gold);color:#fff}
+.b-gold .block-title{color:#7a4f10}
+
+.b-teal .block-header{background:var(--teal-pale)}
+.b-teal .block-icon{background:var(--teal);color:#fff}
+.b-teal .block-title{color:#0e4a57}
+
+.b-red .block-header{background:var(--red-pale)}
+.b-red .block-icon{background:var(--red);color:#fff}
+.b-red .block-title{color:#7a1515}
+
+.b-green .block-header{background:var(--green-pale)}
+.b-green .block-icon{background:var(--green);color:#fff}
+.b-green .block-title{color:#1a4522}
+
+.b-violet .block-header{background:var(--violet-pale)}
+.b-violet .block-icon{background:var(--violet);color:#fff}
+.b-violet .block-title{color:#3e1a64}
+
+.b-coral .block-header{background:var(--coral-pale)}
+.b-coral .block-icon{background:var(--coral);color:#fff}
+.b-coral .block-title{color:#7a2e10}
+
+.b-ink .block-header{background:var(--ink)}
+.b-ink .block-icon{background:var(--gold);color:var(--ink)}
+.b-ink .block-title{color:var(--gold-light)}
+
+/* ═══════════════════════════════════════════════
+   LISTS & CONTENT ELEMENTS
+═══════════════════════════════════════════════ */
+.obj-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.obj-item{
+  display:flex;align-items:flex-start;gap:.6rem;
+  font-size:13px;line-height:1.5;padding:.5rem;
+  border-radius:var(--rs);transition:.15s;
+}
+.obj-item:hover{background:var(--warm)}
+.obj-bullet{
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;flex-shrink:0;margin-top:1px;
+}
+
+.act-list{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.act-item{
+  border:1px solid var(--border);border-radius:var(--rs);
+  overflow:hidden;
+}
+.act-header{
+  padding:.65rem .9rem;
+  display:flex;align-items:center;gap:.5rem;
+  font-size:12.5px;font-weight:600;
+  cursor:pointer;
+  transition:.15s;
+}
+.act-header:hover{filter:brightness(.95)}
+.act-header .act-icon{font-size:1rem;width:24px;text-align:center}
+.act-body{
+  padding:.75rem .9rem;
+  font-size:12.5px;color:var(--muted);
+  line-height:1.6;
+  border-top:1px solid var(--border);
+  background:var(--parchment);
+}
+
+.step-list{list-style:none;counter-reset:steps}
+.step-item{
+  counter-increment:steps;
+  display:flex;gap:.75rem;
+  padding:.6rem 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;line-height:1.5;
+}
+.step-item:last-child{border-bottom:none}
+.step-item::before{
+  content:counter(steps);
+  width:26px;height:26px;border-radius:50%;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+  font-family:'Playfair Display',serif;
+}
+
+.text-box{
+  background:var(--warm);
+  border-radius:var(--rs);
+  border-left:3px solid var(--gold);
+  padding:1rem 1.1rem;
+  font-family:'Amiri',serif;
+  font-size:1rem;
+  line-height:1.8;
+  color:var(--ink);
+  margin-bottom:.75rem;
+}
+.text-box.teal{border-left-color:var(--teal)}
+.text-box.red{border-left-color:var(--red)}
+.text-box cite{
+  display:block;font-size:.75rem;
+  color:var(--muted);font-style:normal;
+  margin-top:.5rem;font-family:'DM Sans',sans-serif;
+}
+
+.eval-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;
+}
+@media(max-width:600px){.eval-grid{grid-template-columns:1fr}}
+.eval-card{
+  background:var(--parchment);
+  border:1px solid var(--border);
+  border-radius:var(--rs);
+  padding:.75rem;
+  font-size:12px;
+  text-align:center;
+}
+.eval-icon{font-size:1.5rem;margin-bottom:.3rem}
+.eval-label{font-weight:700;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.eval-value{font-size:12.5px;line-height:1.4;margin-top:.3rem}
+
+.competence-list{
+  display:flex;flex-wrap:wrap;gap:.4rem;
+}
+.comp-tag{
+  background:var(--warm);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:3px 12px;font-size:11.5px;
+  font-weight:500;
+}
+
+.tableau{
+  width:100%;border-collapse:collapse;font-size:12.5px;
+}
+.tableau th{
+  background:var(--ink);color:#fff;
+  padding:.6rem .75rem;text-align:left;
+  font-weight:600;letter-spacing:.3px;font-size:11.5px;
+}
+.tableau td{
+  padding:.6rem .75rem;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+  line-height:1.5;
+}
+.tableau tr:hover td{background:var(--warm)}
+.tableau tr:last-child td{border-bottom:none}
+
+/* ═══════════════════════════════════════════════
+   SECTION LABELS / HEADERS
+═══════════════════════════════════════════════ */
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:700;
+  margin-bottom:.5rem;
+}
+.section-sub{
+  color:var(--muted);font-size:14px;
+  margin-bottom:1.5rem;line-height:1.5;
+}
+.divider{
+  border:none;border-top:2px solid var(--border);
+  margin:1.5rem 0;
+}
+.label{
+  font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--muted);margin-bottom:.5rem;
+  display:flex;align-items:center;gap:.4rem;
+}
+
+/* ═══════════════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════════════ */
+.progress-bar{
+  background:var(--border);
+  border-radius:10px;height:6px;
+  margin-top:.4rem;
+}
+.progress-fill{
+  border-radius:10px;height:6px;
+  transition:width 1s ease;
+}
+
+/* ═══════════════════════════════════════════════
+   ACCORDION
+═══════════════════════════════════════════════ */
+.accordion{border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden}
+.acc-item{border-bottom:1px solid var(--border)}
+.acc-item:last-child{border-bottom:none}
+.acc-trigger{
+  width:100%;background:none;border:none;
+  padding:.9rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:'DM Sans',sans-serif;
+  font-size:13.5px;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:.15s;
+}
+.acc-trigger:hover{background:var(--warm)}
+.acc-trigger .acc-arrow{
+  transition:transform .25s;font-size:.8rem;
+  color:var(--muted);
+}
+.acc-trigger.open .acc-arrow{transform:rotate(180deg)}
+.acc-trigger.open{background:var(--warm)}
+.acc-content{
+  max-height:0;overflow:hidden;
+  transition:max-height .35s ease;
+}
+.acc-content.open{max-height:1200px}
+.acc-inner{
+  padding:1rem 1.25rem;
+  border-top:1px solid var(--border);
+  font-size:13px;line-height:1.6;color:var(--muted);
+  background:var(--parchment);
+}
+
+/* ═══════════════════════════════════════════════
+   BIOGRAPHIE SECTION
+═══════════════════════════════════════════════ */
+.author-card{
+  background:linear-gradient(135deg,var(--ink),#2a1a08);
+  border-radius:var(--r);padding:2rem;
+  color:#fff;display:flex;gap:1.5rem;
+  align-items:flex-start;flex-wrap:wrap;
+}
+.author-avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;flex-shrink:0;
+}
+.author-info{flex:1;min-width:200px}
+.author-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.25rem;
+}
+.author-dates{color:var(--gold-light);font-size:.85rem;margin-bottom:.5rem}
+.author-bio{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.75)}
+.author-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.author-tag{
+  background:rgba(200,135,26,.2);border:1px solid rgba(200,135,26,.3);
+  color:var(--gold-light);font-size:11px;
+  padding:2px 10px;border-radius:20px;
+}
+
+/* ═══════════════════════════════════════════════
+   TIMELINE
+═══════════════════════════════════════════════ */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{
+  content:'';position:absolute;left:.75rem;top:0;bottom:0;
+  width:2px;background:var(--border);
+}
+.tl-item{position:relative;margin-bottom:1.25rem}
+.tl-dot{
+  position:absolute;left:-1.75rem;top:.3rem;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--gold);border:3px solid var(--parchment);
+  box-shadow:0 0 0 2px var(--gold);
+}
+.tl-label{
+  font-size:10.5px;font-weight:700;color:var(--gold);
+  text-transform:uppercase;letter-spacing:.8px;margin-bottom:.2rem;
+}
+.tl-content{font-size:13px;line-height:1.5;color:var(--muted)}
+.tl-content strong{color:var(--ink)}
+
+/* ═══════════════════════════════════════════════
+   PERSONNAGES
+═══════════════════════════════════════════════ */
+.perso-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:.9rem;
+}
+.perso-card{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:var(--r);padding:1.1rem;
+  transition:.2s;
+}
+.perso-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.perso-emoji{font-size:2rem;margin-bottom:.5rem}
+.perso-name{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;margin-bottom:.25rem;
+}
+.perso-role{
+  font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.5px;
+  color:var(--muted);margin-bottom:.5rem;
+}
+.perso-desc{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.perso-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.6rem}
+.perso-tag{
+  font-size:10.5px;padding:2px 8px;border-radius:10px;
+  background:var(--warm);border:1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════
+   LEXIQUE
+═══════════════════════════════════════════════ */
+.lex-item{
+  border:1px solid var(--border);border-radius:var(--rs);
+  margin-bottom:.6rem;overflow:hidden;
+}
+.lex-term{
+  padding:.65rem 1rem;
+  background:var(--warm);
+  font-weight:700;font-size:13.5px;
+  font-family:'Playfair Display',serif;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;
+}
+.lex-def{
+  padding:.75rem 1rem;
+  font-size:12.5px;line-height:1.6;
+  color:var(--muted);
+}
+
+/* ═══════════════════════════════════════════════
+   INTERTITRES / SECTION HEADERS IN CONTENT
+═══════════════════════════════════════════════ */
+.heading-block{
+  display:flex;align-items:center;gap:.75rem;
+  margin-bottom:1.25rem;margin-top:2rem;
+}
+.heading-block h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;font-weight:700;
+}
+.heading-line{
+  flex:1;height:1px;background:var(--border);
+}
+.heading-icon{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+
+/* ═══════════════════════════════════════════════
+   QUIZ WIDGET
+═══════════════════════════════════════════════ */
+.quiz-wrap{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+}
+.quiz-q-header{
+  background:var(--ink);padding:1rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.quiz-q-num{color:var(--gold-light);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.quiz-q-score{color:#fff;font-size:13px}
+.quiz-q-body{padding:1.25rem 1.5rem}
+.quiz-question{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;font-weight:700;
+  margin-bottom:1rem;line-height:1.5;
+}
+.quiz-options{display:flex;flex-direction:column;gap:.5rem}
+.quiz-opt{
+  border:1.5px solid var(--border);border-radius:var(--rs);
+  padding:.75rem 1rem;cursor:pointer;
+  display:flex;align-items:center;gap:.75rem;
+  font-size:13.5px;transition:.2s;background:#fff;
+  text-align:left;width:100%;font-family:'DM Sans',sans-serif;
+}
+.quiz-opt:hover{border-color:var(--gold);background:var(--gold-pale)}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-pale)}
+.quiz-opt.wrong{border-color:var(--red);background:var(--red-pale)}
+.quiz-opt-letter{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--warm);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;transition:.2s;
+}
+.quiz-feedback{
+  margin-top:1rem;padding:.9rem;border-radius:var(--rs);
+  font-size:13px;line-height:1.5;display:none;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:var(--green-pale);border:1px solid #7ec48a;color:#1a4522}
+.quiz-feedback.no{background:var(--red-pale);border:1px solid #e87a7a;color:#7a1515}
+.quiz-footer{
+  padding:.9rem 1.5rem;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.quiz-result{text-align:center;padding:2rem}
+.quiz-result-emoji{font-size:3rem;margin-bottom:.5rem}
+.quiz-result-score{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;font-weight:700;color:var(--gold);
+}
+
+/* ═══════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════ */
+.btn{
+  padding:8px 20px;border-radius:20px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:.2s;border:none;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#a86c10}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#333}
+.btn-ghost{background:none;border:1.5px solid var(--border);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+
+/* ═══════════════════════════════════════════════
+   BREADCRUMB
+═══════════════════════════════════════════════ */
+.breadcrumb{
+  display:flex;align-items:center;gap:.4rem;
+  font-size:12px;color:var(--muted);
+  margin-bottom:1.25rem;flex-wrap:wrap;
+}
+.breadcrumb span{cursor:pointer;transition:.15s}
+.breadcrumb span:hover{color:var(--gold)}
+.breadcrumb .sep{opacity:.4}
+
+/* ═══════════════════════════════════════════════
+   OVERVIEW STATS
+═══════════════════════════════════════════════ */
+.overview-stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1rem;
+  margin-bottom:2rem;
+}
+.stat-card{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:var(--r);padding:1.25rem;
+  text-align:center;
+}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;color:var(--gold);
+}
+.stat-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-top:.2rem}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media(max-width:600px){
+  .topbar{flex-direction:column;height:auto;padding:.6rem 1rem;gap:.4rem}
+  .nav-tabs{max-width:100%}
+  .hero{padding:2.5rem 1rem 2rem}
+  .seq-detail-header::before{display:none}
+  .eval-grid{grid-template-columns:1fr 1fr}
+  .author-card{flex-direction:column}
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.loading-shimmer{
+  background:linear-gradient(90deg,var(--warm) 25%,var(--border) 50%,var(--warm) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+}
+
+/* Print */
+@media print{
+  .topbar,.nav-tabs,.back-btn{display:none}
+  .section{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     TOPBAR
+══════════════════════════════════════════ -->
+<nav class="topbar">
+  <div class="logo">
+    <div class="logo-icon">📦</div>
+    <div>
+      <div class="logo-text"><em>La Boîte à Merveilles</em></div>
+      <div class="logo-sub">Ahmed Sefrioui · 3ème A.C.</div>
+    </div>
+  </div>
+  <div class="nav-tabs" id="main-nav">
+    <button class="nav-tab active" onclick="showSection('accueil')">🏠 Accueil</button>
+    <button class="nav-tab" onclick="showSection('oeuvre')">📖 L'Œuvre</button>
+    <button class="nav-tab" onclick="showSection('sequences')">📋 Séquences</button>
+    <button class="nav-tab" onclick="showSection('personnages')">👤 Personnages</button>
+    <button class="nav-tab" onclick="showSection('themes')">🎭 Thèmes</button>
+    <button class="nav-tab" onclick="showSection('lexique')">📚 Lexique</button>
+    <button class="nav-tab" onclick="showSection('evaluation')">✅ Évaluation</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<div class="hero" id="top-hero">
+  <div class="hero-ornament">✦</div>
+  <div class="hero-badge">✦ Projet Pédagogique Complet ✦</div>
+  <h1>La Boîte à <em>Merveilles</em></h1>
+  <h2>Ahmed Sefrioui — Roman autobiographique · Fès, 1952</h2>
+  <div class="hero-meta">
+    <div class="hero-stat"><div class="hero-stat-n">15</div><div class="hero-stat-l">Séquences</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">45h</div><div class="hero-stat-l">Volume horaire</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">12</div><div class="hero-stat-l">Chapitres</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">3ème</div><div class="hero-stat-l">Niveau AC</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════ -->
+<div class="main">
+
+<!-- ════════════════════
+     ACCUEIL
+════════════════════ -->
+<section id="s-accueil" class="section active">
+  <div class="overview-stats">
+    <div class="stat-card"><div class="stat-n">15</div><div class="stat-l">Séquences pédagogiques</div></div>
+    <div class="stat-card"><div class="stat-n">45h</div><div class="stat-l">Volume horaire total</div></div>
+    <div class="stat-card"><div class="stat-n">4</div><div class="stat-l">Axes thématiques</div></div>
+    <div class="stat-card"><div class="stat-n">3</div><div class="stat-l">Types d'évaluation</div></div>
+  </div>
+
+  <div class="heading-block">
+    <div class="heading-icon" style="background:var(--gold-pale);color:var(--gold)">🎯</div>
+    <h3>Objectifs généraux du projet</h3>
+    <div class="heading-line"></div>
+  </div>
+
+  <div class="content-grid" style="margin-bottom:1.5rem">
+    <div class="block b-gold">
+      <div class="block-header">
+        <div class="block-icon">📖</div>
+        <div class="block-title">Lecture & Compréhension</div>
+      </div>
+      <div class="block-body">
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--gold-pale);color:var(--gold)">→</div><span>Lire et comprendre un texte autobiographique en langue française</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--gold-pale);color:var(--gold)">→</div><span>Identifier les caractéristiques du genre romanesque</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--gold-pale);color:var(--gold)">→</div><span>Analyser la structure narrative et les temps de l'histoire</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--gold-pale);color:var(--gold)">→</div><span>Dégager les thèmes et les valeurs du roman</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="block b-teal">
+      <div class="block-header">
+        <div class="block-icon">✍️</div>
+        <div class="block-title">Expression & Communication</div>
+      </div>
+      <div class="block-body">
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">→</div><span>S'exprimer oralement de manière cohérente et structurée</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">→</div><span>Rédiger des textes variés en lien avec l'œuvre</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">→</div><span>Enrichir le vocabulaire par la fréquentation du texte littéraire</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">→</div><span>Maîtriser les outils linguistiques en situation</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="block b-violet">
+      <div class="block-header">
+        <div class="block-icon">🌍</div>
+        <div class="block-title">Culture & Civilisation</div>
+      </div>
+      <div class="block-body">
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--violet-pale);color:var(--violet)">→</div><span>Découvrir la société marocaine des années 1930</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--violet-pale);color:var(--violet)">→</div><span>Comprendre l'espace géographique et social de Fès</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--violet-pale);color:var(--violet)">→</div><span>Apprécier les valeurs universelles du texte littéraire</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="block b-green">
+      <div class="block-header">
+        <div class="block-icon">🏆</div>
+        <div class="block-title">Compétences Visées</div>
+      </div>
+      <div class="block-body">
+        <div class="competence-list">
+          <span class="comp-tag">Lecture analytique</span>
+          <span class="comp-tag">Commentaire composé</span>
+          <span class="comp-tag">Résumé</span>
+          <span class="comp-tag">Rédaction narrative</span>
+          <span class="comp-tag">Portrait</span>
+          <span class="comp-tag">Description</span>
+          <span class="comp-tag">Expression orale</span>
+          <span class="comp-tag">Grammaire</span>
+          <span class="comp-tag">Vocabulaire</span>
+          <span class="comp-tag">Conjugaison</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="heading-block">
+    <div class="heading-icon" style="background:var(--coral-pale);color:var(--coral)">📋</div>
+    <h3>Vue d'ensemble des 15 séquences</h3>
+    <div class="heading-line"></div>
+  </div>
+
+  <div class="sequences-grid" id="seq-overview-grid"></div>
+</section>
+
+<!-- ════════════════════
+     L'ŒUVRE
+════════════════════ -->
+<section id="s-oeuvre" class="section">
+  <div class="section-title">L'Œuvre et son auteur</div>
+  <div class="section-sub">Présentation complète d'Ahmed Sefrioui et de son roman autobiographique</div>
+
+  <!-- AUTEUR -->
+  <div class="author-card" style="margin-bottom:1.5rem">
+    <div class="author-avatar">🖊</div>
+    <div class="author-info">
+      <div class="author-name">Ahmed Sefrioui</div>
+      <div class="author-dates">1915 — 2004 · Fès, Maroc</div>
+      <div class="author-bio">Ahmed Sefrioui est considéré comme le premier grand romancier marocain d'expression française. Né à Fès dans une famille modeste, il a travaillé comme fonctionnaire au service des Beaux-Arts. Son style poétique et ses descriptions sensorielles évocatrices font de lui un maître de la littérature maghrébine. Il est l'auteur de plusieurs romans dont « La Boîte à Merveilles » (1954) et « Le Chapelet d'ambre » (1949).</div>
+      <div class="author-tags">
+        <span class="author-tag">Littérature maghrébine</span>
+        <span class="author-tag">Roman autobiographique</span>
+        <span class="author-tag">Fès médiévale</span>
+        <span class="author-tag">Francophonie</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="block b-gold">
+      <div class="block-header">
+        <div class="block-icon">📚</div>
+        <div class="block-title">Fiche d'identité du roman</div>
+      </div>
+      <div class="block-body">
+        <table class="tableau">
+          <tr><th>Élément</th><th>Information</th></tr>
+          <tr><td>Titre</td><td><strong>La Boîte à Merveilles</strong></td></tr>
+          <tr><td>Auteur</td><td>Ahmed Sefrioui</td></tr>
+          <tr><td>Date de publication</td><td>1954 (Seuil, Paris)</td></tr>
+          <tr><td>Genre</td><td>Roman autobiographique</td></tr>
+          <tr><td>Narrateur</td><td>Sidi Mohammed (enfant / adulte)</td></tr>
+          <tr><td>Lieu</td><td>Fès, Médina (Dar Chouafa)</td></tr>
+          <tr><td>Époque</td><td>Années 1930 (Maroc colonial)</td></tr>
+          <tr><td>Nombre de chapitres</td><td>12 chapitres</td></tr>
+          <tr><td>Thème central</td><td>Solitude, rêve, enfance</td></tr>
+          <tr><td>Registres</td><td>Lyrique, réaliste, poétique</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="block b-teal">
+      <div class="block-header">
+        <div class="block-icon">🗺</div>
+        <div class="block-title">Cadre spatio-temporel</div>
+      </div>
+      <div class="block-body">
+        <div class="text-box">Dar Chouafa — « la maison de la voyante » — est le cœur du roman. Située dans une impasse de la médina de Fès, cette maison avec son patio symbolise le monde clos de l'enfance du narrateur.</div>
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">📍</div><span><strong>Espace principal :</strong> Dar Chouafa, la médina de Fès</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">📍</div><span><strong>Espaces secondaires :</strong> Msid, souk, sanctuaires, bain maure</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">🕐</div><span><strong>Temps de l'histoire :</strong> Une année scolaire environ</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">🕐</div><span><strong>Temps de la narration :</strong> Adulte qui se souvient (rétrospectif)</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">🌙</div><span><strong>Rythme :</strong> Alterné (scènes / sommaires)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block b-violet full">
+      <div class="block-header">
+        <div class="block-icon">🔑</div>
+        <div class="block-title">Résumé général des 12 chapitres</div>
+      </div>
+      <div class="block-body">
+        <div class="accordion" id="chap-accordion">
+          <div class="acc-item">
+            <button class="acc-trigger" onclick="toggleAcc(this)">📖 Chapitre I — La présentation de Dar Chouafa <span class="acc-arrow">▼</span></button>
+            <div class="acc-content"><div class="acc-inner">L'adulte présente sa solitude d'enfant. Sidi Mohammed, 6 ans, vit à Dar Chouafa avec ses parents. La chouafa Lalla Kanza, Driss El Aouad et sa famille (Rahma, Zineb) et Fatma Bziouya sont leurs voisins. Description de la maison, des rituels de la voyante, de l'école coranique (Msid). Épisode du bain maure avec sa mère. La boîte à merveilles est présentée comme refuge et source de magie.</div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" onclick="toggleAcc(this)">📖 Chapitre II — Le mardi néfaste et Sidi Ali Boughaleb <span class="acc-arrow">▼</span></button>
+            <div class="acc-content"><div class="acc-inner">Le narrateur décrit les mardis de récitation coranique comme des jours d'angoisse. Sa mère et Lalla Aïcha l'emmènent au sanctuaire de Sidi Ali Boughaleb pour soigner sa pâleur. La cour du sanctuaire avec ses chats, les rituels de prière. Rahma donne à Sidi Mohammed un cabochon de verre qui rejoint la boîte à merveilles.</div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" onclick="toggleAcc(this)">📖 Chapitre III — La lampe à pétrole <span class="acc-arrow">▼</span></button>
+            <div class="acc-content"><div class="acc-inner">Deux jours et demi de repos. Sidi Mohammed retrouve sa boîte. La famille s'émerveille devant la lampe à pétrole de Fatma Bziouya. Sa mère convainc son père d'en acheter une. La disparition de Zineb sème la panique dans le quartier, mais elle est retrouvée à Dar Kitoun.</div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" onclick="toggleAcc(this)">📖 Chapitre IV — La visite chez Lalla Aïcha <span class="acc-arrow">▼</span></button>
+            <div class="acc-content"><div class="acc-inner">Visite printanière chez Lalla Aïcha. Les enfants jouent à la mariée. L'affaire Moulay Larbi et son associé malhonnête Abdelkader est évoquée. Lalla Aïcha pleure. Le narrateur chante dans l'escalier. Portrait d'Abdallah l'épicier conteur.</div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" onclick="toggleAcc(this)">📖 Chapitres V à XII — Les événements <span class="acc-arrow">▼</span></button>
+            <div class="acc-content"><div class="acc-inner">Préparation de l'Achoura (chapitres V, VI, VII) : préparation du Msid, achats au souk, fête avec tambourins. Mort du coiffeur et réflexions sur la mort (chapitre V). La maladie du narrateur et la crise financière familiale (chapitres VIII, IX) : le père perd son capital et part moissonner. Visites aux sanctuaires. Consultation du voyant aveugle Sidi El Arafi (chapitre X). Séjour prolongé chez Lalla Aïcha, récit de Salama la marieuse, le divorce de Moulay Larbi (chapitres XI, XII). Retour du père. Fin heureuse avec le narrateur qui retrouve sa boîte à merveilles.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block b-coral">
+      <div class="block-header">
+        <div class="block-icon">🎭</div>
+        <div class="block-title">Le genre autobiographique</div>
+      </div>
+      <div class="block-body">
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--coral-pale);color:var(--coral)">✦</div><span><strong>Pacte autobiographique :</strong> auteur = narrateur = personnage (Sidi Mohammed = Ahmed Sefrioui)</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--coral-pale);color:var(--coral)">✦</div><span><strong>Double narration :</strong> l'enfant qui vit et l'adulte qui se souvient</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--coral-pale);color:var(--coral)">✦</div><span><strong>Récit rétrospectif :</strong> narration au passé avec jugements d'adulte</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--coral-pale);color:var(--coral)">✦</div><span><strong>Subjectivité :</strong> point de vue interne, émotions, imagination</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block b-green">
+      <div class="block-header">
+        <div class="block-icon">📝</div>
+        <div class="block-title">Le style de Sefrioui</div>
+      </div>
+      <div class="block-body">
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--green-pale);color:var(--green)">✦</div><span><strong>Écriture sensorielle :</strong> les 5 sens constamment sollicités</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--green-pale);color:var(--green)">✦</div><span><strong>Poésie de l'ordinaire :</strong> transfiguration des objets banals</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--green-pale);color:var(--green)">✦</div><span><strong>Humour tendre :</strong> regard naïf et décalé de l'enfant</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--green-pale);color:var(--green)">✦</div><span><strong>Langue riche :</strong> vocabulaire précis, images poétiques, métaphores</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════
+     SÉQUENCES
+════════════════════ -->
+<section id="s-sequences" class="section">
+  <div id="seq-list-view">
+    <div class="section-title">Les 15 Séquences Pédagogiques</div>
+    <div class="section-sub">Cliquez sur une séquence pour accéder à son contenu détaillé complet</div>
+    <div class="sequences-grid" id="seq-main-grid"></div>
+  </div>
+
+  <div id="seq-detail-view" style="display:none">
+    <button class="back-btn" onclick="closeSeqDetail()">← Retour aux séquences</button>
+    <div id="seq-detail-content"></div>
+  </div>
+</section>
+
+<!-- ════════════════════
+     PERSONNAGES
+════════════════════ -->
+<section id="s-personnages" class="section">
+  <div class="section-title">Les Personnages</div>
+  <div class="section-sub">Étude complète des personnages principaux et secondaires du roman</div>
+  <div class="perso-grid" id="perso-grid"></div>
+
+  <div class="heading-block" style="margin-top:2rem">
+    <div class="heading-icon" style="background:var(--gold-pale);color:var(--gold)">🕸</div>
+    <h3>Relations entre les personnages</h3>
+    <div class="heading-line"></div>
+  </div>
+  <div class="block b-ink">
+    <div class="block-header">
+      <div class="block-icon">🗺</div>
+      <div class="block-title" style="color:var(--gold-light)">Schéma des relations — Dar Chouafa</div>
+    </div>
+    <div class="block-body">
+      <table class="tableau">
+        <tr><th>Personnage</th><th>Relation avec Sidi Mohammed</th><th>Rôle narratif</th></tr>
+        <tr><td><strong>Le père (Maalem Abdeslem)</strong></td><td>Père aimé, figure d'autorité calme et bienveillante</td><td>Pilier de la stabilité familiale</td></tr>
+        <tr><td><strong>La mère (Lalla Zoubida)</strong></td><td>Mère envahissante et aimante, présence quotidienne</td><td>Moteur des intrigues sociales</td></tr>
+        <tr><td><strong>Lalla Kanza (la chouafa)</strong></td><td>Voisine mystérieuse du rez-de-chaussée</td><td>Symbole du monde magique/surnaturel</td></tr>
+        <tr><td><strong>Rahma + Zineb</strong></td><td>Voisines du 1er étage, rapports ambigus</td><td>Conflits + réconciliation (cabochon)</td></tr>
+        <tr><td><strong>Fatma Bziouya</strong></td><td>Voisine du 2ème étage, bienveillante</td><td>Générosité, solidarité féminine</td></tr>
+        <tr><td><strong>Lalla Aïcha</strong></td><td>Amie de la mère, figure de la dignité dans l'épreuve</td><td>Fil conducteur de l'intrigue adulte</td></tr>
+        <tr><td><strong>Sidi El Arafi</strong></td><td>Voyant aveugle, figure de sagesse</td><td>Révélation / épiphanie narrative</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════
+     THÈMES
+════════════════════ -->
+<section id="s-themes" class="section">
+  <div class="section-title">Axes Thématiques</div>
+  <div class="section-sub">Les grands thèmes du roman et leur analyse</div>
+
+  <div class="content-grid">
+    <div class="block b-gold">
+      <div class="block-header">
+        <div class="block-icon">🌟</div>
+        <div class="block-title">Thème 1 — La solitude et le rêve</div>
+      </div>
+      <div class="block-body">
+        <div class="text-box">« Ma solitude ne date pas d'hier. » (incipit)</div>
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--gold-pale);color:var(--gold)">■</div><span>La solitude comme condition existentielle du narrateur</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--gold-pale);color:var(--gold)">■</div><span>La Boîte à Merveilles comme univers compensatoire</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--gold-pale);color:var(--gold)">■</div><span>L'imagination comme refuge contre le monde réel</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--gold-pale);color:var(--gold)">■</div><span>Le rêve d'évasion (pays lointains, Prince, Paradis)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block b-teal">
+      <div class="block-header">
+        <div class="block-icon">🏠</div>
+        <div class="block-title">Thème 2 — Femmes et espace social</div>
+      </div>
+      <div class="block-body">
+        <div class="text-box teal">Le roman donne une place centrale aux femmes, leurs relations, conflits et solidarités.</div>
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">■</div><span>La maison comme espace féminin par excellence</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">■</div><span>Commérages, querelles, réconciliations entre voisines</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">■</div><span>Le regard de l'enfant sur le monde adulte féminin</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">■</div><span>Lalla Aïcha : figure du sacrifice et de la dignité</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block b-violet">
+      <div class="block-header">
+        <div class="block-icon">🕌</div>
+        <div class="block-title">Thème 3 — Religion et croyances</div>
+      </div>
+      <div class="block-body">
+        <div class="text-box" style="border-left-color:var(--violet)">La religion structure la vie quotidienne et offre un cadre de sens face aux épreuves.</div>
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--violet-pale);color:var(--violet)">■</div><span>L'école coranique (Msid) et ses rites</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--violet-pale);color:var(--violet)">■</div><span>Les saints et leurs sanctuaires (Sidi Ali Boughaleb…)</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--violet-pale);color:var(--violet)">■</div><span>La chouafa et les pratiques populaires</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--violet-pale);color:var(--violet)">■</div><span>L'Achoura et les fêtes religieuses</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block b-coral">
+      <div class="block-header">
+        <div class="block-icon">💰</div>
+        <div class="block-title">Thème 4 — Pauvreté et dignité</div>
+      </div>
+      <div class="block-body">
+        <div class="text-box" style="border-left-color:var(--coral)">La famille vit modestement mais avec dignité. La crise financière révèle des valeurs profondes.</div>
+        <ul class="obj-list">
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--coral-pale);color:var(--coral)">■</div><span>Le père tisserand : travail, honnêteté, fierté</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--coral-pale);color:var(--coral)">■</div><span>La perte du capital et le départ pour la moisson</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--coral-pale);color:var(--coral)">■</div><span>La solidarité entre voisins face à la misère</span></li>
+          <li class="obj-item"><div class="obj-bullet" style="background:var(--coral-pale);color:var(--coral)">■</div><span>L'argent comme source de conflits sociaux</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="heading-block" style="margin-top:1.5rem">
+    <div class="heading-icon" style="background:var(--green-pale);color:var(--green)">🔍</div>
+    <h3>La symbolique de la Boîte à Merveilles</h3>
+    <div class="heading-line"></div>
+  </div>
+  <div class="block b-gold full">
+    <div class="block-body" style="padding:1.5rem">
+      <div class="eval-grid">
+        <div class="eval-card">
+          <div class="eval-icon">📦</div>
+          <div class="eval-label">Symbole réel</div>
+          <div class="eval-value">Une boîte rectangulaire contenant des objets hétéroclites : boutons, boules de verre, clous, cabochon…</div>
+        </div>
+        <div class="eval-card">
+          <div class="eval-icon">🌈</div>
+          <div class="eval-label">Symbole imaginaire</div>
+          <div class="eval-value">Univers magique que seul l'enfant peut voir : les objets deviennent princes, palais, trésors enchantés</div>
+        </div>
+        <div class="eval-card">
+          <div class="eval-icon">📖</div>
+          <div class="eval-label">Symbole littéraire</div>
+          <div class="eval-value">Métaphore du roman lui-même : mémoire d'enfance = trésor inestimable gardé précieusement</div>
+        </div>
+        <div class="eval-card">
+          <div class="eval-icon">💔</div>
+          <div class="eval-label">Symbole de solitude</div>
+          <div class="eval-value">La boîte remplace les amis absents : « C'étaient là mes seuls amis »</div>
+        </div>
+        <div class="eval-card">
+          <div class="eval-icon">⏳</div>
+          <div class="eval-label">Symbole du temps</div>
+          <div class="eval-value">La boîte ouverte = l'enfance ; fermée = le monde adulte qui ne comprend pas la magie</div>
+        </div>
+        <div class="eval-card">
+          <div class="eval-icon">🔑</div>
+          <div class="eval-label">Symbole de l'art</div>
+          <div class="eval-value">Sidi El Arafi = l'artiste qui voit au-delà ; sa boîte = les outils de connaissance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════
+     LEXIQUE
+════════════════════ -->
+<section id="s-lexique" class="section">
+  <div class="section-title">Lexique du roman</div>
+  <div class="section-sub">Vocabulaire spécifique, termes arabes et expressions à maîtriser</div>
+
+  <div class="content-grid">
+    <div class="block b-gold full">
+      <div class="block-header">
+        <div class="block-icon">📖</div>
+        <div class="block-title">Termes arabes et berbères dans le roman</div>
+      </div>
+      <div class="block-body" id="lexique-arabe"></div>
+    </div>
+    <div class="block b-teal">
+      <div class="block-header">
+        <div class="block-icon">🔤</div>
+        <div class="block-title">Vocabulaire littéraire essentiel</div>
+      </div>
+      <div class="block-body" id="lexique-litt"></div>
+    </div>
+    <div class="block b-violet">
+      <div class="block-header">
+        <div class="block-icon">💎</div>
+        <div class="block-title">Procédés stylistiques du roman</div>
+      </div>
+      <div class="block-body" id="lexique-style"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════
+     ÉVALUATION
+════════════════════ -->
+<section id="s-evaluation" class="section">
+  <div class="section-title">Bilan évaluatif</div>
+  <div class="section-sub">Quiz de compréhension, sujets d'expression écrite et grilles d'évaluation</div>
+
+  <div class="heading-block">
+    <div class="heading-icon" style="background:var(--gold-pale);color:var(--gold)">❓</div>
+    <h3>Quiz de compréhension générale</h3>
+    <div class="heading-line"></div>
+  </div>
+
+  <div class="quiz-wrap" id="quiz-wrap">
+    <div id="quiz-main">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num" id="q-num">Question 1/12</span>
+        <span class="quiz-q-score" id="q-score">Score : 0</span>
+      </div>
+      <div class="quiz-q-body">
+        <div class="quiz-question" id="q-text"></div>
+        <div class="quiz-options" id="q-opts"></div>
+        <div class="quiz-feedback" id="q-feedback"></div>
+      </div>
+      <div class="quiz-footer">
+        <span style="font-size:12px;color:var(--muted)" id="q-progress">0/12 réponses</span>
+        <button class="btn btn-gold" id="q-next" style="display:none" onclick="nextQ()">Suivant →</button>
+      </div>
+    </div>
+    <div id="quiz-result" class="quiz-result" style="display:none">
+      <div class="quiz-result-emoji" id="r-emoji"></div>
+      <div class="quiz-result-score" id="r-score"></div>
+      <div style="font-size:.9rem;color:var(--muted);margin:.5rem 0 1rem" id="r-msg"></div>
+      <button class="btn btn-gold" onclick="restartQuiz()">🔄 Recommencer</button>
+    </div>
+  </div>
+
+  <div class="heading-block" style="margin-top:2rem">
+    <div class="heading-icon" style="background:var(--teal-pale);color:var(--teal)">✍️</div>
+    <h3>Sujets d'expression écrite</h3>
+    <div class="heading-line"></div>
+  </div>
+  <div class="content-grid">
+    <div class="block b-teal">
+      <div class="block-header"><div class="block-icon">📝</div><div class="block-title">Sujets narratifs</div></div>
+      <div class="block-body">
+        <ul class="act-list">
+          <li class="act-item"><div class="act-header" style="background:var(--teal-pale)"><span class="act-icon">1</span>Racontez un souvenir d'enfance marquant en utilisant la double narration (enfant/adulte).</div><div class="act-body">Consigne : Rédigez un texte de 15 à 20 lignes. Utilisez le je, alternez présent d'adulte et passé d'enfant. Inspirez-vous du style de Sefrioui.</div></li>
+          <li class="act-item"><div class="act-header" style="background:var(--teal-pale)"><span class="act-icon">2</span>Décrivez votre « boîte à merveilles » personnelle et les objets qui la composent.</div><div class="act-body">Consigne : Choisissez 3 à 5 objets symboliques. Décrivez-les de manière sensorielle et expliquez leur valeur affective.</div></li>
+          <li class="act-item"><div class="act-header" style="background:var(--teal-pale)"><span class="act-icon">3</span>Imaginez ce que devient Sidi Mohammed adulte et rédigez la suite du roman.</div><div class="act-body">Consigne : Respectez le style de l'auteur. Le narrateur adulte revient à Fès et retrouve Dar Chouafa. 20 lignes minimum.</div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="block b-violet">
+      <div class="block-header"><div class="block-icon">🔍</div><div class="block-title">Sujets analytiques</div></div>
+      <div class="block-body">
+        <ul class="act-list">
+          <li class="act-item"><div class="act-header" style="background:var(--violet-pale)"><span class="act-icon">1</span>En quoi la Boîte à Merveilles est-elle le symbole central du roman ?</div><div class="act-body">Plan suggéré : I. Un objet réel / II. Un univers imaginaire / III. Une métaphore de l'art et de l'écriture.</div></li>
+          <li class="act-item"><div class="act-header" style="background:var(--violet-pale)"><span class="act-icon">2</span>Étudiez le thème de la solitude dans le roman de Sefrioui.</div><div class="act-body">Plan suggéré : I. Les causes de la solitude / II. Les refuges du narrateur / III. La solitude comme condition créatrice.</div></li>
+          <li class="act-item"><div class="act-header" style="background:var(--violet-pale)"><span class="act-icon">3</span>Comment le regard de l'enfant transforme-t-il la réalité dans ce roman ?</div><div class="act-body">Étudiez les procédés littéraires : personnification, métaphore, hyperbole. Montrez comment l'imagination structure la narration.</div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="block b-coral full">
+      <div class="block-header"><div class="block-icon">📊</div><div class="block-title">Grille d'évaluation — Expression écrite</div></div>
+      <div class="block-body">
+        <table class="tableau">
+          <tr><th>Critères</th><th>Excellent (4)</th><th>Bien (3)</th><th>Passable (2)</th><th>Insuffisant (1)</th></tr>
+          <tr><td><strong>Compréhension de la consigne</strong></td><td>Consigne entièrement respectée</td><td>Consigne bien respectée</td><td>Consigne partiellement respectée</td><td>Hors sujet</td></tr>
+          <tr><td><strong>Richesse du contenu</strong></td><td>Idées développées, exemples précis</td><td>Idées claires, quelques exemples</td><td>Idées peu développées</td><td>Idées vagues</td></tr>
+          <tr><td><strong>Organisation du texte</strong></td><td>Structure claire, transitions, paragraphes</td><td>Structure globalement cohérente</td><td>Structure maladroite</td><td>Désorganisé</td></tr>
+          <tr><td><strong>Vocabulaire</strong></td><td>Riche, varié, adapté au registre</td><td>Correct et varié</td><td>Répétitions fréquentes</td><td>Très pauvre</td></tr>
+          <tr><td><strong>Grammaire / Orthographe</strong></td><td>Peu ou pas d'erreurs</td><td>Quelques erreurs sans gêner</td><td>Erreurs fréquentes</td><td>Nombreuses erreurs</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- fin .main -->
+
+<script>
+// ════════════════════════════════════════════════════════
+// DATA — SÉQUENCES
+// ════════════════════════════════════════════════════════
+const SEQUENCES = [
+{
+  id:1, num:"Séquence 1", theme:"gold",
+  icon:"📜", title:"Présentation de l'œuvre et de l'auteur",
+  brief:"Découverte d'Ahmed Sefrioui, du contexte de publication et des caractéristiques du roman autobiographique.",
+  hours:"3h", types:["Lecture","Oral"],
+  chapitres:"Incipit (début chap. I)",
+  objectifs:["Situer le roman dans son contexte historique et littéraire","Identifier les caractéristiques du genre autobiographique","Découvrir l'auteur Ahmed Sefrioui","Formuler des hypothèses de lecture"],
+  competences:["Lecture méthodique","Expression orale","Genre littéraire"],
+  activites:[
+    {title:"Mise en situation", color:"var(--gold-pale)", desc:"Présentation de la couverture, du titre et de l'édition. Questions d'éveil : Que suggère le titre ? Que pourrait contenir une boîte à merveilles ?"},
+    {title:"Biographie de l'auteur", color:"var(--gold-pale)", desc:"Lecture d'une biographie courte d'Ahmed Sefrioui. Identification des éléments autobiographiques. Construction d'une frise chronologique."},
+    {title:"Le pacte autobiographique", color:"var(--gold-pale)", desc:"Introduction du concept : auteur = narrateur = personnage. Recherche d'indices dans l'incipit. Comparaison avec d'autres textes autobiographiques."},
+    {title:"Lecture de l'incipit", color:"var(--gold-pale)", desc:"Lecture expressive. Repérage du cadre spatio-temporel, du narrateur, du ton. Première hypothèse : quel type d'histoire nous promet ce début ?"}
+  ],
+  outils:["Biographie de Sefrioui","Carte de Fès","Définition du genre autobiographique","Fiche méthode : l'incipit"],
+  evaluation:"Questionnaire de compréhension sur l'incipit + production orale : Présentez Ahmed Sefrioui en 5 phrases.",
+  extrait:`"Le soir, quand tous dorment, les riches dans leurs chaudes couvertures, les pauvres sur les marches des boutiques ou sous les porches des palais, moi je ne dors pas. Je songe à ma solitude et j'en sens tout le poids. Ma solitude ne date pas d'hier."`,
+  analyse_extrait:"L'incipit présente d'emblée le thème central : la solitude. Le narrateur adulte se distingue de la société par sa veille nocturne. Le contraste riches/pauvres inscrit le roman dans une réalité sociale. La phrase finale, courte et affirmative, frappe comme un constat définitif."
+},{
+  id:2, num:"Séquence 2", theme:"teal",
+  icon:"🏠", title:"Le cadre spatio-temporel — Dar Chouafa",
+  brief:"Étude du décor principal du roman : la maison de la voyante, la médina de Fès, et leurs fonctions symboliques.",
+  hours:"3h", types:["Lecture","Écriture"],
+  chapitres:"Chapitre I (p. 1-6)",
+  objectifs:["Identifier et analyser le cadre spatio-temporel","Étudier la description d'un espace littéraire","Comprendre la fonction symbolique des lieux","Rédiger une description d'un lieu"],
+  competences:["Lecture analytique","Description","Vocabulaire spatial"],
+  activites:[
+    {title:"Carte mentale des espaces", color:"var(--teal-pale)", desc:"À partir du chapitre I, les élèves construisent une carte des espaces : patio, rez-de-chaussée, 1er étage, 2ème étage, terrasse, Msid, rue."},
+    {title:"Lecture analytique : la description de Dar Chouafa", color:"var(--teal-pale)", desc:"Repérage des champs lexicaux (propreté, mystère, communauté). Étude des adjectifs qualificatifs et de leur valeur. Fonction descriptive vs fonction symbolique."},
+    {title:"Le patio comme espace central", color:"var(--teal-pale)", desc:"Discussion : pourquoi le patio est-il le cœur de la maison ? Liens avec la civilisation marocaine. Comparaison avec d'autres maisons traditionnelles."},
+    {title:"Production écrite : description d'un espace", color:"var(--teal-pale)", desc:"Exercice de rédaction : décrire votre maison ou un lieu de votre enfance en imitant le style de Sefrioui (choix des détails, point de vue d'enfant, lexique sensoriel)."}
+  ],
+  outils:["Plan de Dar Chouafa","Lexique architectural","Fiche méthode : la description","Extrait sur le patio"],
+  evaluation:"Rédaction : Décrivez en 15 lignes votre espace de vie en faisant appel aux 5 sens.",
+  extrait:`"Nous habitions Dar Chouafa, la maison de la voyante. Effectivement, au rez-de-chaussée, habitait une voyante de grande réputation."`,
+  analyse_extrait:"Le titre 'Dar Chouafa' (maison de la voyante) donne d'emblée un caractère mystérieux au lieu. La précision 'Effectivement' montre que le nom correspond à la réalité. La maison devient un personnage à part entière."
+},{
+  id:3, num:"Séquence 3", theme:"violet",
+  icon:"👤", title:"Le narrateur — double regard enfant / adulte",
+  brief:"Analyse de la double instance narrative : l'enfant qui vit et l'adulte qui se souvient. Étude de la focalisation.",
+  hours:"4h", types:["Lecture","Grammaire","Écriture"],
+  chapitres:"Chap. I-II (passages clés)",
+  objectifs:["Distinguer l'auteur, le narrateur et le personnage","Analyser la double focalisation temporelle","Étudier les indicateurs de double narration","Produire un récit à double voix"],
+  competences:["Narratologie","Grammaire : temps du récit","Expression écrite"],
+  activites:[
+    {title:"Identifier la double voix", color:"var(--violet-pale)", desc:"Distribuer des extraits où l'adulte juge et l'enfant ressent. Surligner en deux couleurs. Débat : pourquoi l'auteur choisit-il ce procédé ?"},
+    {title:"Leçon de grammaire : les temps du récit", color:"var(--violet-pale)", desc:"Imparfait (durée, habitude), passé composé/simple (événement), présent (commentaire). Relevé d'exemples dans le texte."},
+    {title:"Analyse stylistique de la double narration", color:"var(--violet-pale)", desc:"Étude de formules introductives : 'Je me souviens', 'À six ans je ne savais pas...'. Comment le narrateur adulte se distingue-t-il de l'enfant ?"},
+    {title:"Écriture créative : écrire à double voix", color:"var(--violet-pale)", desc:"Racontez un souvenir d'enfance en alternant la voix de l'enfant (naïf, émotionnel) et la voix de l'adulte (distancié, réflexif). 15 lignes."}
+  ],
+  outils:["Tableau des temps du récit","Extrait à analyser","Fiche méthode : narrateur/auteur/personnage"],
+  evaluation:"Exercice de repérage (20 extraits à classer : voix enfant ou voix adulte) + production écrite.",
+  extrait:`"J'avais peut-être six ans. Ma mémoire était une cire fraîche et les moindres événements s'y gravaient en images ineffaçables. Il me reste cet album pour égayer ma solitude, pour me prouver à moi-même que je ne suis pas encore mort."`,
+  analyse_extrait:"'J'avais peut-être six ans' : incertitude de la mémoire adulte. 'Ma mémoire était une cire fraîche' : métaphore de la réceptivité de l'enfant. 'Il me reste cet album' : le roman comme trace mémorielle, justification de l'écriture."
+},{
+  id:4, num:"Séquence 4", theme:"red",
+  icon:"👨‍👩‍👦", title:"Les personnages — portraits et fonctions",
+  brief:"Étude du système des personnages : portrait physique et moral, relations, fonctions narratives.",
+  hours:"4h", types:["Lecture","Écriture","Oral"],
+  chapitres:"Chap. I, IV, VIII",
+  objectifs:["Identifier les personnages principaux et secondaires","Analyser un portrait littéraire (physique et moral)","Comprendre les fonctions narratives des personnages","Rédiger un portrait"],
+  competences:["Portrait littéraire","Vocabulaire descriptif","Caractérisation"],
+  activites:[
+    {title:"Tableau des personnages", color:"var(--red-pale)", desc:"Construction collective d'un tableau : nom, relation avec Sidi Mohammed, caractéristiques, rôle dans l'histoire."},
+    {title:"Lecture analytique : portrait de la mère", color:"var(--red-pale)", desc:"Analyse du portrait de Lalla Zoubida au chapitre IV. Repérage : portrait physique (teint d'ivoire, bouche généreuse), portrait moral (bavarde, gaie, impulsive), jugement du fils."},
+    {title:"Comparaison père/mère", color:"var(--red-pale)", desc:"Construire le portrait du père en miroir de la mère. Contraste : silence vs bavardage, calme vs agitation, prière vs commérages."},
+    {title:"Rédiger un portrait", color:"var(--red-pale)", desc:"Consigne : rédigez le portrait d'un(e) de vos proches en mélangeant portrait physique, portrait moral et votre jugement affectif."}
+  ],
+  outils:["Fiche méthode : le portrait littéraire","Lexique des traits de caractère","Grille d'analyse des personnages"],
+  evaluation:"Portrait de Lalla Kanza ou de Lalla Aïcha rédigé par les élèves (20 lignes).",
+  extrait:`"Ma mère était certes plus amusante, plus gaie. Ses yeux mobiles reflétaient une âme d'enfant. Malgré son teint d'ivoire, sa bouche généreuse, son nez court et bien fait, elle ne se piquait d'aucune coquetterie. Elle s'ingéniait à paraître plus vieille que son âge."`,
+  analyse_extrait:"Le portrait mêle physique ('teint d'ivoire, bouche généreuse') et moral ('âme d'enfant, se piquer de coquetterie'). Le jugement de l'enfant est tendre mais lucide. L'antithèse jeunesse/vieillesse révèle le paradoxe de la mère."
+},{
+  id:5, num:"Séquence 5", theme:"green",
+  icon:"🌙", title:"Solitude, rêve et imagination",
+  brief:"Analyse du thème central de la solitude et du rôle réparateur de l'imagination chez le narrateur.",
+  hours:"3h", types:["Lecture","Débat","Écriture"],
+  chapitres:"Chap. I, III, VIII",
+  objectifs:["Analyser le thème de la solitude comme fil conducteur","Comprendre le rôle de l'imagination dans le roman","Étudier les procédés d'expression du rêve","Débattre sur solitude et créativité"],
+  competences:["Lecture thématique","Argumentation","Expression personnelle"],
+  activites:[
+    {title:"Relevé thématique", color:"var(--green-pale)", desc:"Recherche dans le texte de toutes les occurrences du mot 'solitude' et de ses synonymes. Analyse des contextes d'apparition."},
+    {title:"La Boîte à Merveilles — espace du rêve", color:"var(--green-pale)", desc:"Étude du passage sur la boîte (chap. I). Comment les objets deviennent-ils extraordinaires ? Quels procédés stylistiques ?"},
+    {title:"Débat : la solitude est-elle créatrice ?", color:"var(--green-pale)", desc:"Débat en classe : peut-on créer sans solitude ? Exemples tirés du roman et de la vie réelle. Structure : thèse / arguments / exemples / conclusion."},
+    {title:"Écriture personnelle", color:"var(--green-pale)", desc:"Décrivez un moment de solitude où votre imagination a pris le dessus. Comment transfigurez-vous la réalité ?"}
+  ],
+  outils:["Extrait sur la boîte à merveilles","Fiche méthode : le débat","Relevé lexical"],
+  evaluation:"Production écrite : montrez en 20 lignes comment Sidi Mohammed surmonte sa solitude grâce à l'imagination.",
+  extrait:`"Dans la Boîte à Merveilles il y avait une foule d'objets hétéroclites qui, pour moi seul, avaient un sens. [...] Chacun de ces objets me parlait son langage. C'étaient là mes seuls amis."`,
+  analyse_extrait:"L'expression 'pour moi seul' souligne la dimension exclusive et intime de la boîte. La personnification des objets ('me parlait son langage', 'mes seuls amis') révèle le pouvoir créateur de la solitude."
+},{
+  id:6, num:"Séquence 6", theme:"coral",
+  icon:"🕌", title:"Religion, croyances et traditions",
+  brief:"Étude des pratiques religieuses et populaires dans le roman : école coranique, saints, Achoura, chouafa.",
+  hours:"3h", types:["Lecture","Culture","Écriture"],
+  chapitres:"Chap. I, II, V, VI, VII, X",
+  objectifs:["Identifier les références religieuses et culturelles du roman","Distinguer Islam officiel et croyances populaires","Comprendre l'importance des rites dans la société décrite","Réfléchir à l'universalité des traditions"],
+  competences:["Lecture culturelle","Explication de texte","Vocabulaire religieux"],
+  activites:[
+    {title:"Carte des lieux religieux", color:"var(--coral-pale)", desc:"À partir du roman, lister tous les lieux religieux : Msid, mosquée, sanctuaires, bain maure (purification). Construire une carte annotée."},
+    {title:"La fête de l'Achoura", color:"var(--coral-pale)", desc:"Lecture des chapitres VI et VII. Étude de la préparation de la fête : achats, vêtements, tambourins, école. Comparaison avec une fête de votre culture."},
+    {title:"La chouafa — entre magie et religion", color:"var(--coral-pale)", desc:"Analyse du personnage de Lalla Kanza. En quoi ses pratiques s'écartent-elles de l'Islam officiel ? Comment sont-elles perçues par les personnages ?"},
+    {title:"Sidi El Arafi — le voyant sage", color:"var(--coral-pale)", desc:"Lecture du chapitre X. Analyse du discours du voyant aveugle. Son message est-il religieux ou philosophique ? Valeurs universelles."}
+  ],
+  outils:["Lexique des termes religieux","Fiche sur l'Achoura","Texte sur la Zaouia"],
+  evaluation:"Répondre à la question : Comment la religion structure-t-elle la vie des personnages ? (15 lignes)",
+  extrait:`"Le fqih nous fit signe de nous taire. [...] Nous étions heureux quand commençaient ces litanies. Elles signifiaient la fin de nos souffrances, le retour à la maison, la course dans les ruelles humides."`,
+  analyse_extrait:"L'antithèse entre contrainte (souffrances, fqih) et liberté (retour, course) révèle comment l'enfant vit le religieux : comme une obligation mais aussi comme un rythme structurant. La fin de la prière est vécue comme une délivrance."
+},{
+  id:7, num:"Séquence 7", theme:"gold",
+  icon:"👩‍👩‍👧", title:"Le monde féminin dans le roman",
+  brief:"Étude de la place et du rôle des femmes dans la société décrite : espace féminin, solidarités et conflits.",
+  hours:"3h", types:["Lecture","Débat","Écriture"],
+  chapitres:"Chap. I, III, IV, IX, XI",
+  objectifs:["Analyser la représentation des femmes dans le roman","Comprendre les codes sociaux liés au genre","Étudier les relations femmes/hommes","Débattre sur la condition féminine dans la société décrite"],
+  competences:["Lecture sociologique","Argumentation","Analyse des relations sociales"],
+  activites:[
+    {title:"Cartographie du monde féminin", color:"var(--gold-pale)", desc:"Lister tous les personnages féminins. Les classer par rôle, espace, relation avec le narrateur. Qui parle le plus ? Qui agit le plus ?"},
+    {title:"Les conflits entre voisines", color:"var(--gold-pale)", desc:"Analyse de la dispute entre la mère et Rahma (chap. I). Quelles en sont les causes réelles ? Que révèle-t-elle sur la vie collective en maison communautaire ?"},
+    {title:"Lalla Aïcha — figure du sacrifice", color:"var(--gold-pale)", desc:"Étude du personnage : elle vend ses bijoux pour aider son mari, puis subit sa trahison. Analyse de son évolution. En quoi est-elle une figure de dignité ?"},
+    {title:"Le bain maure — espace féminin", color:"var(--gold-pale)", desc:"Lecture et analyse du passage du bain maure (chap. I). Fonctions sociales du hammam : purification, socialisation, information."}
+  ],
+  outils:["Tableau des personnages féminins","Extraits choisis","Questions de compréhension"],
+  evaluation:"Sujet de réflexion : En quoi les femmes sont-elles les véritables héroïnes de ce roman ? (plan + rédaction, 20 lignes)",
+  extrait:`"Chez ma mère, de telles joies étaient souvent très proches des larmes. [...] Tout émue, elle se précipita au premier étage en criant : 'Ma sœur ! Ma pauvre sœur ! Que t'est-il arrivé ?'"`,
+  analyse_extrait:"La rapidité du passage de la joie aux larmes, puis à la solidarité, illustre l'hypersensibilité du monde féminin décrit. 'Ma sœur' exprime une fraternité qui transcende les querelles antérieures."
+},{
+  id:8, num:"Séquence 8", theme:"teal",
+  icon:"🌿", title:"Le lexique sensoriel — la langue de Sefrioui",
+  brief:"Étude stylistique de l'écriture sensorielle, des images poétiques et des procédés littéraires caractéristiques de Sefrioui.",
+  hours:"4h", types:["Stylistique","Grammaire","Écriture"],
+  chapitres:"Extraits choisis (chap. I, III, IX, X)",
+  objectifs:["Identifier les procédés stylistiques du roman","Analyser les effets des figures de style","Étudier le lexique sensoriel","Imiter le style de l'auteur en production écrite"],
+  competences:["Stylistique","Figures de style","Imitation créative"],
+  activites:[
+    {title:"Relevé des figures de style", color:"var(--teal-pale)", desc:"Par groupes, relever dans des extraits : métaphores, comparaisons, personnifications, hyperboles. Analyser leur effet sur le lecteur."},
+    {title:"Les 5 sens dans le roman", color:"var(--teal-pale)", desc:"Construire un tableau à 5 colonnes (vue, ouïe, odorat, toucher, goût). Remplir avec des exemples précis du texte. Quel sens domine ?"},
+    {title:"Leçon : la comparaison et la métaphore", color:"var(--teal-pale)", desc:"Révision des figures de style avec des exemples tirés du roman. Exercices de transformation (comparaison → métaphore) et de création."},
+    {title:"Atelier d'écriture : imiter Sefrioui", color:"var(--teal-pale)", desc:"Décrire un moment quotidien (repas, réveil, marché) en utilisant au minimum 3 figures de style et en faisant appel aux 5 sens."}
+  ],
+  outils:["Fiches figures de style","Tableau des sens","Exemples du texte","Grille d'auto-évaluation"],
+  evaluation:"Exercice stylisitque noté : décrire un objet banal en le transfigurant par des images poétiques (10 lignes).",
+  extrait:`"Mon innocent cabochon de verre grandit, se dilata, atteignit des proportions d'un palais de rêve, s'orna d'étoffes précieuses. Les clous, les boutons de porcelaine, les épingles et les perles changés en princesses, en esclaves, en jouvenceaux..."`,
+  analyse_extrait:"La gradation ascendante ('grandit, se dilata, atteignit') mime la croissance du rêve. La métamorphose des objets banals (clous, boutons → princesses) illustre le pouvoir transformateur de l'imagination enfantine."
+},{
+  id:9, num:"Séquence 9", theme:"violet",
+  icon:"💰", title:"Pauvreté, dignité et crise familiale",
+  brief:"Analyse des chapitres de la crise économique : perte du capital, départ du père, solidarités et résilience.",
+  hours:"3h", types:["Lecture","Débat","Écriture"],
+  chapitres:"Chap. VIII, IX",
+  objectifs:["Analyser la crise économique et ses répercussions familiales","Étudier le thème de la dignité face à l'adversité","Comprendre les valeurs du père","Réfléchir au rôle de la solidarité"],
+  competences:["Lecture narrative","Argumentation","Valeurs humanistes"],
+  activites:[
+    {title:"La perte du capital", color:"var(--violet-pale)", desc:"Lecture du passage (chap. IX). Comment s'est produite la perte ? Réaction de chaque personnage : le père (calme, résolu), la mère (désespérée), l'enfant (observateur)."},
+    {title:"Le départ du père", color:"var(--violet-pale)", desc:"Analyse de la scène du départ. Valeurs du père : travail, dignité, ne pas mendier. En quoi cette décision est-elle admirable ? Quelles souffrances engendre-t-elle ?"},
+    {title:"L'enfant face à la pauvreté", color:"var(--violet-pale)", desc:"Comment Sidi Mohammed vit-il cette période difficile ? Réconfort dans la boîte, aide apportée à la mère, dialogue sur l'attente."},
+    {title:"Débat : argent et dignité", color:"var(--violet-pale)", desc:"Débat : vaut-il mieux demander de l'aide ou partir travailler seul ? Quelles valeurs le père incarne-t-il ? Ces valeurs sont-elles encore d'actualité ?"}
+  ],
+  outils:["Extrait chap. IX","Questions de compréhension","Fiche débat"],
+  evaluation:"Question de réflexion : Comment le père de Sidi Mohammed concilie-t-il pauvreté et dignité ? (15 lignes)",
+  extrait:`"Jamais je ne m'abaisserai jusqu'à mendier du coton à l'un de ces voleurs. Je ne veux pas non plus du misérable salaire d'un ouvrier. Je suis un montagnard et un paysan."`,
+  analyse_extrait:"Le père exprime son refus de la dépendance ('mendier') avec une fierté d'origine montagnarde. Son identité sociale et culturelle structure son rapport à l'argent. La triple affirmation identitaire révèle ses valeurs profondes."
+},{
+  id:10, num:"Séquence 10", theme:"coral",
+  icon:"🔮", title:"Sidi El Arafi — le voyant aveugle",
+  brief:"Lecture analytique du chapitre X : rencontre avec le voyant, dimension philosophique et initiatique.",
+  hours:"4h", types:["Lecture","Philosophie","Écriture"],
+  chapitres:"Chapitre X (intégral)",
+  objectifs:["Analyser la rencontre avec Sidi El Arafi","Comprendre le message philosophique du voyant","Étudier le symbolisme du voyage vers le voyant","Rédiger un texte à portée morale"],
+  competences:["Lecture analytique","Symbolisme","Écriture réflexive"],
+  activites:[
+    {title:"Le voyage vers Sidi El Arafi", color:"var(--coral-pale)", desc:"Analyse du chemin parcouru (rues de plus en plus étroites, maison isolée). Symbolisme du voyage initiatique. Que représente cet espace ?"},
+    {title:"Portrait du voyant aveugle", color:"var(--coral-pale)", desc:"Paradoxe : il est aveugle mais 'voit' mieux que les autres. Étude de son portrait et de ses paroles. Le voyant comme figure de sagesse."},
+    {title:"Le message philosophique", color:"var(--coral-pale)", desc:"Analyse du discours de Sidi El Arafi à Sidi Mohammed : le diamant orphelin, regarder en soi, la lumière intérieure. En quoi est-ce une révélation ?"},
+    {title:"La boîte de Sidi El Arafi", color:"var(--coral-pale)", desc:"Comparaison entre la boîte de Sidi El Arafi et la boîte à merveilles de Sidi Mohammed. Même logique de trésor caché ?"}
+  ],
+  outils:["Chapitre X intégral","Questions d'analyse","Fiche symbolisme"],
+  evaluation:"Commentaire d'un extrait du discours de Sidi El Arafi (15 lignes de commentaire composé).",
+  extrait:`"Le diamant s'appelle, dans le langage des connaisseurs, l'orphelin, le solitaire parce qu'il est rare. Chaque homme peut s'appeler comme le diamant. Si les hommes t'abandonnent, regarde en dedans de toi. Que de merveilles recèle ton cœur !"`,
+  analyse_extrait:"La métaphore du diamant unit le thème de la solitude ('orphelin, solitaire') et celui de la valeur intérieure ('rare, merveilles'). C'est un message philosophique universel : la valeur d'un être réside dans son monde intérieur, non dans sa reconnaissance sociale."
+},{
+  id:11, num:"Séquence 11", theme:"green",
+  icon:"📊", title:"Structure narrative et schéma actanciel",
+  brief:"Étude de la structure du roman : schéma narratif, schéma actanciel, organisation des chapitres.",
+  hours:"3h", types:["Structure","Méthode","Exercice"],
+  chapitres:"Roman entier",
+  objectifs:["Construire le schéma narratif du roman","Identifier les actants et leur rôle","Comprendre la logique structurale de l'autobiographie","Appliquer la méthode à d'autres récits"],
+  competences:["Narratologie","Schémas analytiques","Méthode"],
+  activites:[
+    {title:"Le schéma narratif", color:"var(--green-pale)", desc:"Construction collective : situation initiale (solitude nocturne), élément perturbateur (difficultés + fêtes + crises), péripéties (voyages, rencontres, maladies), dénouement (retour du père), situation finale (boîte retrouvée)."},
+    {title:"Le schéma actanciel", color:"var(--green-pale)", desc:"Sujet : Sidi Mohammed. Objet : trouver la paix intérieure. Adjuvants : la boîte, Sidi El Arafi, le père. Opposants : la solitude, la maladie, la pauvreté."},
+    {title:"Les intrigues secondaires", color:"var(--green-pale)", desc:"Identifier les histoires parallèles : l'affaire Moulay Larbi, la crise familiale, l'histoire de Lalla Aïcha. Comment s'articulent-elles avec l'intrigue principale ?"},
+    {title:"Tableau de structuration des chapitres", color:"var(--green-pale)", desc:"Compléter un tableau : chapitre, lieu, personnages, événement principal, thème, procédé dominant."}
+  ],
+  outils:["Fiche schéma narratif","Fiche schéma actanciel","Tableau chapitres"],
+  evaluation:"Reconstituer le schéma narratif complet du roman en 10 étapes numérotées.",
+  extrait:`"Moi aussi, j'avais des amis. Ils sauraient partager ma joie. Je tirai de dessous le lit ma Boîte à Merveilles. Je l'ouvris religieusement. Toutes les figures de mes rêves m'y attendaient."`,
+  analyse_extrait:"La situation finale du roman répond à la situation initiale (solitude). 'Religieusement' élève la boîte au rang du sacré. Le verbe 'm'y attendaient' humanise les objets. C'est une fin ouverte sur la continuité du rêve."
+},{
+  id:12, num:"Séquence 12", theme:"red",
+  icon:"✏️", title:"La conjugaison au service du récit",
+  brief:"Étude grammaticale des temps du récit : imparfait, passé composé, passé simple, présent de narration.",
+  hours:"4h", types:["Grammaire","Exercices","Écriture"],
+  chapitres:"Extraits de tout le roman",
+  objectifs:["Maîtriser les temps du passé dans le récit","Comprendre les valeurs aspectuelles","Utiliser correctement le système des temps","Corriger les erreurs de concordance"],
+  competences:["Grammaire","Conjugaison","Cohérence textuelle"],
+  activites:[
+    {title:"Leçon : les temps du récit", color:"var(--red-pale)", desc:"Tableau récapitulatif : imparfait (description, habitude, durée), passé simple/composé (action ponctuelle), plus-que-parfait (antériorité), présent de narration."},
+    {title:"Exercices de repérage", color:"var(--red-pale)", desc:"Souligner et justifier l'emploi des temps dans des extraits du roman. Expliquer pourquoi Sefrioui utilise tel temps dans tel contexte."},
+    {title:"Exercices de transformation", color:"var(--red-pale)", desc:"Transposer des passages du passé au présent de narration et inversement. Analyser les effets produits."},
+    {title:"Exercices de conjugaison", color:"var(--red-pale)", desc:"Compléter des extraits à trous avec les temps appropriés. Rédiger un court passage en utilisant correctement les temps du récit."}
+  ],
+  outils:["Tableau des temps du récit","Extraits à analyser","Exercices de conjugaison","Fiches de conjugaison"],
+  evaluation:"Exercice noté : compléter un texte à trous (10 verbes à conjuguer) + rédaction d'un paragraphe narratif cohérent.",
+  extrait:`"Je me levais de bonne heure pour aller au Msid, école Coranique. Les bruits de la nuit roulaient encore dans ma tête. [...] Je sentais les jnouns me frôler de leurs doigts brûlants."`,
+  analyse_extrait:"L'imparfait ('me levais, roulaient, sentais') marque la répétition et la durée : c'est une habitude. Le présent de la narration 'roulaient encore' crée une image très vivante. L'imparfait plonge le lecteur dans la routine de l'enfant."
+},{
+  id:13, num:"Séquence 13", theme:"gold",
+  icon:"🗣", title:"Expression orale — débats et exposés",
+  brief:"Développement des compétences orales : exposé sur le roman, débat argumenté, prise de parole structurée.",
+  hours:"3h", types:["Oral","Argumentation","Débat"],
+  chapitres:"Roman entier",
+  objectifs:["Construire et présenter un exposé structuré","Participer à un débat argumenté","Écouter activement et réagir","Utiliser un vocabulaire littéraire adapté"],
+  competences:["Expression orale","Argumentation","Écoute active"],
+  activites:[
+    {title:"Exposé en groupe : les thèmes du roman", color:"var(--gold-pale)", desc:"Par groupes de 3-4 : chaque groupe prépare un exposé de 5 minutes sur un thème (solitude, religion, femmes, pauvreté). Présentation avec support visuel (schéma, carte)."},
+    {title:"Débat : 'La solitude est-elle une chance ?'", color:"var(--gold-pale)", desc:"Débat dirigé en classe entière. Pour : elle favorise la créativité, l'intériorité, la richesse imaginaire. Contre : elle isole, empêche la socialisation, est douloureuse. Modération par l'enseignant."},
+    {title:"Cercle de lecture", color:"var(--gold-pale)", desc:"Chaque élève choisit son passage préféré du roman et explique pourquoi il lui a plu. Partage d'impressions. Qu'est-ce que ce livre vous a appris ?"},
+    {title:"Jeu de rôle", color:"var(--gold-pale)", desc:"Simuler une interview de Sefrioui adulte revenant sur son enfance. Un élève joue l'auteur, les autres posent des questions."}
+  ],
+  outils:["Fiche méthode : l'exposé","Grille d'évaluation de l'oral","Fiche débat"],
+  evaluation:"Exposé noté (5 minutes par groupe) selon grille : contenu, organisation, expression, réponses aux questions.",
+  extrait:`"Je ne voulais rien imiter, je voulais connaître."`,
+  analyse_extrait:"Cette phrase courte et incisive résume la curiosité intellectuelle du narrateur qui refuse l'imitation et aspire à la connaissance authentique. Elle justifie sa marginalité parmi les autres enfants et anticipe sa vocation d'écrivain."
+},{
+  id:14, num:"Séquence 14", theme:"teal",
+  icon:"📝", title:"Le résumé et la reformulation",
+  brief:"Techniques du résumé, de la reformulation et de la synthèse appliquées au roman.",
+  hours:"3h", types:["Méthode","Écriture","Technique"],
+  chapitres:"Chap. IV, IX, XII",
+  objectifs:["Maîtriser la technique du résumé","Différencier résumé et paraphrase","Reformuler sans déformer le sens","Produire une synthèse cohérente"],
+  competences:["Résumé","Reformulation","Concision"],
+  activites:[
+    {title:"Leçon : les règles du résumé", color:"var(--teal-pale)", desc:"Définition : réduire un texte à sa fraction (1/4, 1/3). Règles : respecter l'ordre des idées, éliminer les exemples, reformuler, ne pas citer."},
+    {title:"Entraînement progressif", color:"var(--teal-pale)", desc:"Résumer des extraits de longueur croissante. Commencer par un paragraphe (5 lignes → 2 lignes), puis une page (30 lignes → 10 lignes)."},
+    {title:"Résumé d'un chapitre entier", color:"var(--teal-pale)", desc:"Par groupes : résumer le chapitre IX en 15 lignes. Mise en commun et comparaison des résumés. Quelles informations sont essentielles ?"},
+    {title:"Auto-évaluation", color:"var(--teal-pale)", desc:"Les élèves échangent leurs résumés. Chacun vérifie : longueur correcte ? Ordre respecté ? Reformulation réelle ? Informations essentielles présentes ?"}
+  ],
+  outils:["Fiche méthode : le résumé","Extraits à résumer","Grille d'auto-évaluation"],
+  evaluation:"Résumé noté : résumer le chapitre X (Sidi El Arafi) en 15 lignes maximum.",
+  extrait:`"Tirai de dessous le lit ma Boîte à Merveilles. Je l'ouvris religieusement. Toutes les figures de mes rêves m'y attendaient." — Fin du roman`,
+  analyse_extrait:"La fin circulaire du roman (retour à la boîte) répond à l'ouverture sur la solitude. Le mot 'religieusement' sacralise le geste. 'Toutes les figures de mes rêves' : la boîte est vivante, peuplée de la vie intérieure de l'enfant."
+},{
+  id:15, num:"Séquence 15", theme:"violet",
+  icon:"🏆", title:"Évaluation finale — Bilan du projet",
+  brief:"Évaluation sommative complète : compréhension, expression écrite, expression orale et lecture à haute voix.",
+  hours:"4h", types:["Évaluation","Bilan","Synthèse"],
+  chapitres:"Roman entier",
+  objectifs:["Évaluer l'ensemble des compétences travaillées","Vérifier la maîtrise du texte et des outils d'analyse","Valoriser le travail accompli","Ouvrir vers d'autres œuvres littéraires"],
+  competences:["Synthèse","Évaluation globale","Compétences intégrées"],
+  activites:[
+    {title:"Évaluation écrite (2h)", color:"var(--violet-pale)", desc:"Compréhension (10 pts) : questions sur un extrait non étudié. Expression écrite (10 pts) : sujet de rédaction au choix (narratif ou argumentatif)."},
+    {title:"Lecture à haute voix", color:"var(--violet-pale)", desc:"Chaque élève choisit son passage préféré et le lit de manière expressive. Évaluation : articulation, rythme, expressivité, compréhension."},
+    {title:"Bilan collectif", color:"var(--violet-pale)", desc:"Discussion : qu'avons-nous appris ? Qu'avons-nous aimé ? Qu'est-ce qui nous a surpris ? Quels textes ou films cela vous a-t-il rappelés ?"},
+    {title:"Ouverture et prolongements", color:"var(--violet-pale)", desc:"Présentation d'autres œuvres autobiographiques (marocaines et mondiales). Recommandations de lecture. Présentation du programme de 2ème AC."}
+  ],
+  outils:["Sujet d'évaluation","Grille de notation","Bilan de compétences"],
+  evaluation:"Évaluation sommative complète : Compréhension (10 pts) + Expression écrite (10 pts) + Lecture orale (5 pts)",
+  extrait:`"À six ans, je ne pouvais formuler de telles considérations sur les bijoux et sur les fleurs, aucune discipline ne m'avait appris encore à classer méthodiquement mes idées. Mon vocabulaire était trop pauvre pour mettre au jour ce qui grouillait confusément en moi."`,
+  analyse_extrait:"L'adulte reconnaît les limites de l'enfant tout en valorisant sa richesse intérieure. C'est la justification même de l'écriture : l'adulte dispose enfin des mots pour dire ce que l'enfant ressentait. L'écriture comble le fossé entre émotion et expression."
+}
+];
+
+// ════════════════════════════════════════════════════════
+// DATA — PERSONNAGES
+// ════════════════════════════════════════════════════════
+const PERSONNAGES = [
+  {emoji:"👦",name:"Sidi Mohammed",role:"Narrateur / Protagoniste",desc:"Enfant de 6 ans, solitaire et rêveur. Il trouve refuge dans sa boîte à merveilles. Il est le prisme à travers lequel le lecteur découvre le monde de Fès.",tags:["Solitude","Imagination","Sensibilité"]},
+  {emoji:"👩",name:"Lalla Zoubida",role:"La mère",desc:"Mère aimante, bavarde, impulsive. Elle domine l'espace social de la maison. Elle colporte les nouvelles, se dispute et se réconcilie avec les voisines.",tags:["Bavardage","Querelles","Amour maternel"]},
+  {emoji:"👨",name:"Maalem Abdeslem",role:"Le père",desc:"Tisserand calme, discret, pieux. Figure de dignité et de stabilité. Il part moissonner pour préserver l'honneur de la famille face à la crise.",tags:["Dignité","Travail","Silence"]},
+  {emoji:"🔮",name:"Lalla Kanza",role:"La chouafa (voyante)",desc:"Locataire principale de Dar Chouafa. Voyante et sorcière adepte des Gnaouas. Elle règne sur les croyances populaires et confère un aspect mystérieux à la maison.",tags:["Magie","Mystère","Gnaouas"]},
+  {emoji:"👩‍❤️‍👩",name:"Lalla Aïcha",role:"Amie de la mère",desc:"Figure de dignité et de sacrifice. Elle vend ses bijoux pour aider son mari Moulay Larbi, qui la trahit en prenant une seconde femme. Symbol de résilience.",tags:["Sacrifice","Dignité","Trahison"]},
+  {emoji:"👧",name:"Zineb",role:"La voisine / rivale",desc:"Fille de Rahma, d'un an plus âgée que Sidi Mohammed. Relations ambiguës avec le narrateur : il ne l'aime pas mais ils jouent ensemble.",tags:["Rivalité","Voisinage","Enfance"]},
+  {emoji:"👩‍🦱",name:"Fatma Bziouya",role:"Voisine bienveillante",desc:"Voisine du 2ème étage, épouse du jardinier Allal. Femme généreuse et simple, elle apporte de la nourriture à Sidi Mohammed malade.",tags:["Générosité","Solidarité","Simplicité"]},
+  {emoji:"🎭",name:"Rahma",role:"Voisine 1er étage",desc:"Femme de Driss El Aouad, excellent narratrice orale. Elle se dispute avec la mère puis se réconcilie. Offre le cabochon de verre à Sidi Mohammed.",tags:["Voisinage","Récits","Réconciliation"]},
+  {emoji:"👁",name:"Sidi El Arafi",role:"Le voyant aveugle",desc:"Voyant aveugle du quartier Seffah. Figure de sagesse et de philosophie. Il révèle à Sidi Mohammed le secret de la richesse intérieure.",tags:["Sagesse","Philosophie","Révélation"]},
+  {emoji:"👨‍🎨",name:"Moulay Larbi",role:"Mari de Lalla Aïcha",desc:"Babouchier prospère et généreux. Il prend une seconde épouse (la fille du coiffeur) par désir d'héritier, au détriment de Lalla Aïcha.",tags:["Trahison","Artisan","Faiblesse"]},
+  {emoji:"📖",name:"Abdallah l'épicier",role:"Le conteur",desc:"Épicier mystérieux de la médina qui raconte des histoires sans jamais se répéter. Figure du conteur traditionnel, de la sagesse populaire.",tags:["Conte","Mystère","Tradition"]},
+  {emoji:"🎓",name:"Le fqih",role:"Le maître coranique",desc:"Maître de l'école coranique (Msid). Personnage sévère, armé de sa baguette de cognassier. Il incarne la rigueur de l'éducation traditionnelle.",tags:["Sévérité","Éducation","Coran"]}
+];
+
+// ════════════════════════════════════════════════════════
+// DATA — QUIZ
+// ════════════════════════════════════════════════════════
+const QUIZ = [
+  {q:"Comment s'appelle la maison où vit Sidi Mohammed ?",opts:["Dar Jamai","Dar Chouafa","Dar El Makhzen","Dar Batha"],ans:1,exp:"Dar Chouafa signifie 'maison de la voyante'. La chouafa Lalla Kanza y habite au rez-de-chaussée."},
+  {q:"Quel est le prénom de la mère de Sidi Mohammed ?",opts:["Lalla Aïcha","Fatma","Lalla Zoubida","Rahma"],ans:2,exp:"Sa mère s'appelle Lalla Zoubida. Elle est bavarde, impulsive et très présente dans le quotidien de l'enfant."},
+  {q:"Qu'est-ce que le Msid ?",opts:["Un bain maure","Une mosquée","Une école coranique","Un souk"],ans:2,exp:"Le Msid est l'école coranique où Sidi Mohammed apprend le Coran. Il est dirigé par un fqih sévère."},
+  {q:"Quelle fête est célébrée dans les chapitres VI et VII du roman ?",opts:["Aïd El Fitr","L'Achoura","Aïd El Kébir","Mouloud"],ans:1,exp:"L'Achoura est le Nouvel An musulman. La fête est célébrée avec tambourins, habits neufs, cierges offerts au fqih."},
+  {q:"Pourquoi le père de Sidi Mohammed quitte-t-il la famille temporairement ?",opts:["Il part en voyage d'affaires","Il est emprisonné","Il part moissonner après avoir perdu son capital","Il cherche une nouvelle maison"],ans:2,exp:"Le père perd son capital dans la cohue des enchères aux haïks. Plutôt que de mendier, il part travailler comme moissonneur, fidèle à sa dignité montagnarde."},
+  {q:"Qui offre à Sidi Mohammed le fameux cabochon de verre ?",opts:["Sa mère","Lalla Aïcha","La chouafa Kanza","Rahma"],ans:3,exp:"Rahma, la voisine du 1er étage avec qui la mère est en conflit, offre secrètement le cabochon à Sidi Mohammed dans l'escalier. Ce geste symbolise la réconciliation."},
+  {q:"Quel est le message principal de Sidi El Arafi au narrateur ?",opts:["Il faut être riche pour être heureux","Il faut regarder en soi et valoriser sa richesse intérieure","Il faut beaucoup prier","Il faut fuir la solitude"],ans:1,exp:"Sidi El Arafi compare Sidi Mohammed à un diamant ('l'orphelin'). Il lui dit que la vraie richesse est intérieure : 'regarde en dedans de toi. Que de merveilles recèle ton cœur !'"},
+  {q:"Comment s'appelle le mari de Lalla Aïcha ?",opts:["Driss El Aouad","Allal","Moulay Larbi","Abdeslem"],ans:2,exp:"Le mari de Lalla Aïcha est Moulay Larbi, babouchier. Il prend une seconde épouse (la fille du coiffeur Si Abderrahman) ce qui brise le cœur de Lalla Aïcha."},
+  {q:"La Boîte à Merveilles contient :",opts:["Des bijoux en or","Des bonbons et des jouets","Des objets hétéroclites (boutons, boules de verre, cabochon…)","Des pièces de monnaie"],ans:2,exp:"La boîte contient des objets hétéroclites sans valeur apparente : boules de verre, anneaux de cuivre, cadenas sans clef, clous, boutons. Mais chacun parle un 'langage' à l'enfant."},
+  {q:"Quel est le type de narration utilisé dans le roman ?",opts:["Narration à la 3ème personne (omnisciente)","Narration à la 1ère personne (autobiographique, double voix)","Narration à la 2ème personne (tu)","Narration alternée"],ans:1,exp:"Le roman utilise la 1ère personne avec une double voix : l'adulte qui se souvient et l'enfant qui vit. C'est une autobiographie au sens strict (pacte autobiographique)."},
+  {q:"Où se déroule principalement l'action du roman ?",opts:["Casablanca","Rabat","Marrakech","Fès (médina)"],ans:3,exp:"L'action se déroule dans la médina de Fès, dans les années 1930. Le roman cite de nombreux quartiers et lieux réels de Fès : Derb Noualla, Seffah, Joutyia, Moulay Idriss..."},
+  {q:"Par quelle phrase se termine le roman ?",opts:["'Ma solitude ne date pas d'hier.'","'Je l'ouvris religieusement. Toutes les figures de mes rêves m'y attendaient.'","'La boîte était vide.'","'Mon père ne reviendra jamais.'"],ans:1,exp:"Le roman se termine par le retour du père et Sidi Mohammed qui retrouve sa boîte : 'Je l'ouvris religieusement. Toutes les figures de mes rêves m'y attendaient.' Fin circulaire et optimiste."}
+];
+
+// ════════════════════════════════════════════════════════
+// DATA — LEXIQUE
+// ════════════════════════════════════════════════════════
+const LEX_ARABE = [
+  {term:"Msid / Medersa", def:"École coranique où l'enfant apprend à réciter le Coran sous la direction d'un fqih."},
+  {term:"Fqih", def:"Maître de l'école coranique, homme de religion qui enseigne le Coran aux enfants."},
+  {term:"Dar", def:"Maison en arabe. Dar Chouafa = maison de la voyante."},
+  {term:"Chouafa", def:"Voyante, femme dotée de pouvoirs divinatoires. Lalla Kanza est la chouafa de la maison."},
+  {term:"Jnouns (djinns)", def:"Esprits, génies dans la culture populaire. La chouafa les invoque lors de ses séances."},
+  {term:"Haïk", def:"Voile blanc traditionnel dont les femmes se drapent pour sortir dans la rue."},
+  {term:"Djellaba", def:"Longue robe à capuche portée par les hommes et les femmes au Maroc."},
+  {term:"Babouches", def:"Chaussures traditionnelles marocaines en cuir, souvent brodées, sans talon."},
+  {term:"Achoura", def:"Fête du Nouvel An musulman, célébrée avec tambourins, cadeaux, habits neufs."},
+  {term:"Couffin", def:"Grand panier d'alfa utilisé pour les provisions du marché."},
+  {term:"Maalem", def:"Maître artisan. Le père de Sidi Mohammed est 'Maalem Abdeslem', tisserand."},
+  {term:"Zaouia", def:"Sanctuaire d'un saint où les pèlerins viennent prier et demander des faveurs."},
+];
+const LEX_LITT = [
+  {term:"Roman autobiographique", def:"Genre où l'auteur raconte sa propre vie à la 1ère personne. Pacte autobiographique : auteur = narrateur = personnage."},
+  {term:"Incipit", def:"Début d'un texte littéraire. Il pose le décor, les personnages et le ton de l'œuvre."},
+  {term:"Narrateur interne", def:"Le narrateur fait partie de l'histoire qu'il raconte. Il dit 'je'."},
+  {term:"Analepse (retour en arrière)", def:"Rupture temporelle : le récit revient sur des événements antérieurs."},
+  {term:"Portrait physique et moral", def:"Description de l'apparence extérieure et du caractère d'un personnage."},
+  {term:"Registre lyrique", def:"Ton qui exprime les sentiments personnels du narrateur avec intensité et poésie."},
+];
+const LEX_STYLE = [
+  {term:"Métaphore", def:"Comparaison implicite sans outil. Ex : 'Ma mémoire était une cire fraîche'."},
+  {term:"Personnification", def:"Attribuer des caractéristiques humaines à un objet ou animal. Ex : les objets de la boîte 'parlent leur langage'."},
+  {term:"Hyperbole", def:"Exagération expressive pour renforcer l'effet. Ex : 'Des siècles passèrent'."},
+  {term:"Synesthésie", def:"Mélange de sensations différentes. Ex : odeur + couleur + son dans une même description."},
+  {term:"Oxymore", def:"Rapprochement de deux termes contradictoires. Ex : 'douce violence'."},
+  {term:"Antithèse", def:"Opposition de deux idées pour créer un contraste. Ex : 'riches / pauvres' dans l'incipit."},
+];
+
+// ════════════════════════════════════════════════════════
+// QUIZ STATE
+// ════════════════════════════════════════════════════════
+let qIdx=0, qScore=0, qAnswered=false;
+
+function renderQ(){
+  const q=QUIZ[qIdx];
+  document.getElementById('q-num').textContent=`Question ${qIdx+1}/${QUIZ.length}`;
+  document.getElementById('q-score').textContent=`Score : ${qScore}`;
+  document.getElementById('q-progress').textContent=`${qIdx}/${QUIZ.length} réponses`;
+  document.getElementById('q-text').textContent=q.q;
+  const fb=document.getElementById('q-feedback');
+  fb.className='quiz-feedback';fb.textContent='';
+  document.getElementById('q-next').style.display='none';
+  document.getElementById('q-opts').innerHTML=q.opts.map((o,i)=>`
+    <button class="quiz-opt" onclick="answerQ(${i})">
+      <span class="quiz-opt-letter">${String.fromCharCode(65+i)}</span>
+      <span>${o}</span>
+    </button>`).join('');
+  qAnswered=false;
+}
+
+function answerQ(i){
+  if(qAnswered)return;
+  qAnswered=true;
+  const q=QUIZ[qIdx];
+  const opts=document.querySelectorAll('.quiz-opt');
+  const fb=document.getElementById('q-feedback');
+  if(i===q.ans){
+    opts[i].classList.add('correct');
+    fb.className='quiz-feedback show ok';
+    fb.textContent='✅ Correct ! '+q.exp;
+    qScore++;
+  } else {
+    opts[i].classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    fb.className='quiz-feedback show no';
+    fb.textContent='❌ Incorrect. '+q.exp;
+  }
+  document.getElementById('q-score').textContent=`Score : ${qScore}`;
+  document.getElementById('q-next').style.display='inline-flex';
+}
+
+function nextQ(){
+  qIdx++;
+  if(qIdx>=QUIZ.length){showResult();return;}
+  renderQ();
+}
+
+function showResult(){
+  document.getElementById('quiz-main').style.display='none';
+  const res=document.getElementById('quiz-result');
+  res.style.display='block';
+  const pct=qScore/QUIZ.length;
+  let emoji,msg;
+  if(pct>=.9){emoji='🏆';msg='Excellent ! Maîtrise parfaite du roman.';}
+  else if(pct>=.7){emoji='⭐';msg='Très bien ! Quelques points à revoir.';}
+  else if(pct>=.5){emoji='📚';msg='Assez bien. Relire les chapitres clés.';}
+  else{emoji='💪';msg='Continuez ! Relire le roman et les fiches.';}
+  document.getElementById('r-emoji').textContent=emoji;
+  document.getElementById('r-score').textContent=`${qScore}/${QUIZ.length}`;
+  document.getElementById('r-msg').textContent=msg;
+}
+
+function restartQuiz(){
+  qIdx=0;qScore=0;qAnswered=false;
+  document.getElementById('quiz-result').style.display='none';
+  document.getElementById('quiz-main').style.display='block';
+  renderQ();
+}
+
+// ════════════════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ════════════════════════════════════════════════════════
+function makeSeqCard(s, onclick){
+  return `<div class="seq-card theme-${s.theme}" onclick="${onclick}">
+    <div class="seq-card-header">
+      <div class="seq-icon">${s.icon}</div>
+      <div class="seq-meta">
+        <div class="seq-num">${s.num}</div>
+        <div class="seq-title">${s.title}</div>
+      </div>
+    </div>
+    <div class="seq-card-body">${s.brief}</div>
+    <div class="seq-card-footer">
+      <div class="seq-hours">⏱ ${s.hours}</div>
+      <div class="seq-type-badges">
+        ${s.types.map(t=>`<span class="badge badge-primary">${t}</span>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSeqDetail(s){
+  return `
+  <div class="seq-detail-header" data-icon="${s.icon}">
+    <div class="seq-detail-seq">${s.num} — Volume : ${s.hours}</div>
+    <div class="seq-detail-title">${s.icon} ${s.title}</div>
+    <div class="seq-detail-meta">
+      ${s.types.map(t=>`<span class="meta-chip">📌 ${t}</span>`).join('')}
+      <span class="meta-chip">📖 ${s.chapitres}</span>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <!-- OBJECTIFS -->
+    <div class="block b-gold">
+      <div class="block-header"><div class="block-icon">🎯</div><div class="block-title">Objectifs pédagogiques</div></div>
+      <div class="block-body">
+        <ul class="obj-list">
+          ${s.objectifs.map(o=>`<li class="obj-item"><div class="obj-bullet" style="background:var(--gold-pale);color:var(--gold)">→</div><span>${o}</span></li>`).join('')}
+        </ul>
+      </div>
+    </div>
+
+    <!-- COMPÉTENCES -->
+    <div class="block b-teal">
+      <div class="block-header"><div class="block-icon">💡</div><div class="block-title">Compétences visées</div></div>
+      <div class="block-body">
+        <div class="competence-list">
+          ${s.competences.map(c=>`<span class="comp-tag">${c}</span>`).join('')}
+        </div>
+        <hr class="divider"/>
+        <div class="label">📚 Outils pédagogiques</div>
+        <ul class="obj-list">
+          ${s.outils.map(o=>`<li class="obj-item"><div class="obj-bullet" style="background:var(--teal-pale);color:var(--teal)">✦</div><span>${o}</span></li>`).join('')}
+        </ul>
+      </div>
+    </div>
+
+    <!-- EXTRAIT -->
+    <div class="block b-ink full">
+      <div class="block-header"><div class="block-icon">📜</div><div class="block-title" style="color:var(--gold-light)">Extrait étudié</div></div>
+      <div class="block-body">
+        <div class="text-box">${s.extrait}<cite>— Ahmed Sefrioui, La Boîte à Merveilles</cite></div>
+        <div class="label" style="margin-top:.75rem">🔍 Analyse de l'extrait</div>
+        <div style="font-size:13px;line-height:1.7;color:rgba(255,255,255,.75)">${s.analyse_extrait}</div>
+      </div>
+    </div>
+
+    <!-- ACTIVITÉS -->
+    <div class="block b-violet full">
+      <div class="block-header"><div class="block-icon">🛠</div><div class="block-title">Activités pédagogiques détaillées</div></div>
+      <div class="block-body">
+        <ul class="act-list">
+          ${s.activites.map((a,i)=>`
+          <li class="act-item">
+            <div class="act-header" style="background:${a.color}">
+              <span class="act-icon" style="background:var(--violet);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">${i+1}</span>
+              <span style="font-weight:600">${a.title}</span>
+            </div>
+            <div class="act-body">${a.desc}</div>
+          </li>`).join('')}
+        </ul>
+      </div>
+    </div>
+
+    <!-- ÉVALUATION -->
+    <div class="block b-green full">
+      <div class="block-header"><div class="block-icon">✅</div><div class="block-title">Évaluation de la séquence</div></div>
+      <div class="block-body">
+        <div class="text-box" style="border-left-color:var(--green)">${s.evaluation}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════
+// SECTION NAVIGATION
+// ════════════════════════════════════════════════════════
+function showSection(name){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s-'+name).classList.add('active');
+  const tabs=document.querySelectorAll('.nav-tab');
+  tabs.forEach(t=>{if(t.getAttribute('onclick').includes(name))t.classList.add('active')});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openSeqDetail(id){
+  const s=SEQUENCES.find(x=>x.id===id);
+  if(!s)return;
+  document.getElementById('seq-list-view').style.display='none';
+  const dv=document.getElementById('seq-detail-view');
+  dv.style.display='block';
+  document.getElementById('seq-detail-content').innerHTML=renderSeqDetail(s);
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelector('.nav-tab.active').textContent='📋 Séquences';
+}
+
+function closeSeqDetail(){
+  document.getElementById('seq-list-view').style.display='block';
+  document.getElementById('seq-detail-view').style.display='none';
+}
+
+// ════════════════════════════════════════════════════════
+// ACCORDION
+// ════════════════════════════════════════════════════════
+function toggleAcc(btn){
+  const content=btn.nextElementSibling;
+  const isOpen=content.classList.contains('open');
+  // close all in same accordion
+  btn.closest('.accordion').querySelectorAll('.acc-content').forEach(c=>c.classList.remove('open'));
+  btn.closest('.accordion').querySelectorAll('.acc-trigger').forEach(b=>b.classList.remove('open'));
+  if(!isOpen){content.classList.add('open');btn.classList.add('open');}
+}
+
+// ════════════════════════════════════════════════════════
+// LEXIQUE RENDER
+// ════════════════════════════════════════════════════════
+function renderLexique(){
+  document.getElementById('lexique-arabe').innerHTML=
+    LEX_ARABE.map(l=>`<div class="lex-item"><div class="lex-term"><span>🔤 ${l.term}</span><span style="font-size:.7rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400">Terme culturel</span></div><div class="lex-def">${l.def}</div></div>`).join('');
+  document.getElementById('lexique-litt').innerHTML=
+    LEX_LITT.map(l=>`<div class="lex-item"><div class="lex-term" style="background:var(--teal-pale)"><span>📝 ${l.term}</span></div><div class="lex-def">${l.def}</div></div>`).join('');
+  document.getElementById('lexique-style').innerHTML=
+    LEX_STYLE.map(l=>`<div class="lex-item"><div class="lex-term" style="background:var(--violet-pale)"><span>✦ ${l.term}</span></div><div class="lex-def">${l.def}</div></div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// PERSONNAGES RENDER
+// ════════════════════════════════════════════════════════
+function renderPersonnages(){
+  document.getElementById('perso-grid').innerHTML=PERSONNAGES.map(p=>`
+    <div class="perso-card">
+      <div class="perso-emoji">${p.emoji}</div>
+      <div class="perso-name">${p.name}</div>
+      <div class="perso-role">${p.role}</div>
+      <div class="perso-desc">${p.desc}</div>
+      <div class="perso-tags">${p.tags.map(t=>`<span class="perso-tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// SEQUENCES GRIDS RENDER
+// ════════════════════════════════════════════════════════
+function renderSeqGrids(){
+  const html=SEQUENCES.map(s=>makeSeqCard(s,`openSeqDetail(${s.id})`)).join('');
+  const og=document.getElementById('seq-overview-grid');
+  const mg=document.getElementById('seq-main-grid');
+  if(og) og.innerHTML=html;
+  if(mg) mg.innerHTML=html;
+}
+
+// ════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  renderSeqGrids();
+  renderPersonnages();
+  renderLexique();
+  renderQ();
+});
+</script>
+</body>
+</html>
